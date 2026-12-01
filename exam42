@@ -1,0 +1,5 @@
+#!/usr/bin/env bash
+# Lanceur du simulateur d'examen Rank 02.
+set -euo pipefail
+HERE="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+exec python3 "$HERE/programme/exam42.py" "$@"

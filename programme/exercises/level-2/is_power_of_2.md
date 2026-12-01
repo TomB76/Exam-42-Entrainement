@@ -1,0 +1,49 @@
+# is_power_of_2
+
+- **Niveau** : 2
+- **Difficulté** : medium
+- **Fichier attendu** : `is_power_of_2.c`
+- **Fonctions autorisées** : `None`
+- **Prototype** : `int is_power_of_2(unsigned int n);`
+
+## Sujet (français)
+
+```text
+Nom du sujet      : is_power_of_2
+Fichiers attendus : is_power_of_2.c
+Fonctions autorisées : aucune
+--------------------------------------------------------------------------------
+
+Écris une fonction qui détermine si un nombre donné est une puissance de 2.
+
+Cette fonction renvoie 1 si le nombre donné est une puissance de 2, sinon elle
+renvoie 0.
+
+Ta fonction doit être déclarée ainsi :
+
+int	    is_power_of_2(unsigned int n);
+```
+
+<details>
+<summary>Sujet original (anglais)</summary>
+
+```text
+Assignment name  : is_power_of_2
+Expected files   : is_power_of_2.c
+Allowed functions: None
+--------------------------------------------------------------------------------
+
+Write a function that determines if a given number is a power of 2.
+
+This function returns 1 if the given number is a power of 2, otherwise it returns 0.
+
+Your function must be declared as follows:
+
+int	    is_power_of_2(unsigned int n);
+```
+
+</details>
+
+---
+
+[← Retour à la liste](../../EXERCICES.md)

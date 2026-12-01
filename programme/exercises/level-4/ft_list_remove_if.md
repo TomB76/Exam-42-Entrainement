@@ -1,0 +1,81 @@
+# ft_list_remove_if
+
+- **Niveau** : 4
+- **Difficulté** : hard
+- **Fichier attendu** : `ft_list_remove_if.c`
+- **Fonctions autorisées** : `free`
+- **Prototype** : `void ft_list_remove_if(t_list **begin_list, void *data_ref, int (*cmp)());`
+
+## Sujet (français)
+
+```text
+Nom du sujet      : ft_list_remove_if
+Fichiers attendus : ft_list_remove_if.c
+Fonctions autorisées : free
+--------------------------------------------------------------------------------
+
+Écris une fonction appelée ft_list_remove_if qui supprime de la liste passée
+tout élément dont la donnée est "égale" à la donnée de référence.
+
+Elle sera déclarée ainsi :
+
+void ft_list_remove_if(t_list **begin_list, void *data_ref, int (*cmp)());
+
+cmp prend deux void* et renvoie 0 quand les deux paramètres sont égaux.
+
+Tu dois utiliser le fichier ft_list.h, qui contiendra :
+
+$>cat ft_list.h
+typedef struct      s_list
+{
+    struct s_list   *next;
+    void            *data;
+}                   t_list;
+$>
+```
+
+<details>
+<summary>Sujet original (anglais)</summary>
+
+```text
+Assignment name  : ft_list_remove_if
+Expected files   : ft_list_remove_if.c
+Allowed functions: free
+--------------------------------------------------------------------------------
+
+Write a function called ft_list_remove_if that removes from the
+passed list any element the data of which is "equal" to the reference data.
+
+It will be declared as follows :
+
+void ft_list_remove_if(t_list **begin_list, void *data_ref, int (*cmp)());
+
+cmp takes two void* and returns 0 when both parameters are equal.
+
+You have to use the ft_list.h file, which will contain:
+
+$>cat ft_list.h
+typedef struct      s_list
+{
+    struct s_list   *next;
+    void            *data;
+}                   t_list;
+$>
+```
+
+</details>
+
+## Exemples
+
+```console
+$> cat ft_list.h
+typedef struct      s_list
+{
+struct s_list   *next;
+void            *data;
+}                   t_list;
+```
+
+---
+
+[← Retour à la liste](../../EXERCICES.md)

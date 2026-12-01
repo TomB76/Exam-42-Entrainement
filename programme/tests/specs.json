@@ -1,0 +1,1725 @@
+{
+  "first_word": {
+    "type": "program",
+    "files": [
+      "first_word.c"
+    ],
+    "cases": [
+      {
+        "args": [
+          "FOR PONY"
+        ]
+      },
+      {
+        "args": [
+          "this        ...    is sparta, then again, maybe    not"
+        ]
+      },
+      {
+        "args": [
+          "   "
+        ]
+      },
+      {
+        "args": [
+          "a",
+          "b"
+        ]
+      },
+      {
+        "args": [
+          "  lorem,ipsum  "
+        ]
+      },
+      {
+        "args": [
+          ""
+        ]
+      },
+      {
+        "args": [
+          "one"
+        ]
+      },
+      {
+        "args": [
+          "  a  b  "
+        ]
+      },
+      {
+        "args": [
+          "\tfoo\tbar"
+        ]
+      },
+      {
+        "args": [
+          "a\tb c"
+        ]
+      },
+      {
+        "args": []
+      }
+    ]
+  },
+  "fizzbuzz": {
+    "type": "program",
+    "files": [
+      "fizzbuzz.c"
+    ],
+    "cases": [
+      {
+        "args": []
+      }
+    ]
+  },
+  "repeat_alpha": {
+    "type": "program",
+    "files": [
+      "repeat_alpha.c"
+    ],
+    "cases": [
+      {
+        "args": [
+          "abc"
+        ]
+      },
+      {
+        "args": [
+          "Alex."
+        ]
+      },
+      {
+        "args": [
+          "abacadaba 42!"
+        ]
+      },
+      {
+        "args": [
+          ""
+        ]
+      },
+      {
+        "args": [
+          "zZ"
+        ]
+      },
+      {
+        "args": [
+          "123!?"
+        ]
+      },
+      {
+        "args": []
+      }
+    ]
+  },
+  "rev_print": {
+    "type": "program",
+    "files": [
+      "rev_print.c"
+    ],
+    "cases": [
+      {
+        "args": [
+          "zaz"
+        ]
+      },
+      {
+        "args": [
+          "dub0 a POIL"
+        ]
+      },
+      {
+        "args": [
+          ""
+        ]
+      },
+      {
+        "args": [
+          "a"
+        ]
+      },
+      {
+        "args": [
+          "hello world"
+        ]
+      },
+      {
+        "args": []
+      }
+    ]
+  },
+  "rot_13": {
+    "type": "program",
+    "files": [
+      "rot_13.c"
+    ],
+    "cases": [
+      {
+        "args": [
+          "abc"
+        ]
+      },
+      {
+        "args": [
+          "My horse is Amazing."
+        ]
+      },
+      {
+        "args": [
+          "AkjhZ zLKIJz , 23y "
+        ]
+      },
+      {
+        "args": [
+          ""
+        ]
+      },
+      {
+        "args": [
+          "The Quick Brown Fox 123"
+        ]
+      },
+      {
+        "args": []
+      }
+    ]
+  },
+  "rotone": {
+    "type": "program",
+    "files": [
+      "rotone.c"
+    ],
+    "cases": [
+      {
+        "args": [
+          "abc"
+        ]
+      },
+      {
+        "args": [
+          "Les stagiaires du staff ne sentent pas toujours tres bon."
+        ]
+      },
+      {
+        "args": [
+          "AkjhZ zLKIJz , 23y "
+        ]
+      },
+      {
+        "args": [
+          ""
+        ]
+      },
+      {
+        "args": [
+          "zZ 19!"
+        ]
+      },
+      {
+        "args": []
+      }
+    ]
+  },
+  "search_and_replace": {
+    "type": "program",
+    "files": [
+      "search_and_replace.c"
+    ],
+    "cases": [
+      {
+        "args": [
+          "Papache est un sabre",
+          "a",
+          "o"
+        ]
+      },
+      {
+        "args": [
+          "zaz",
+          "art",
+          "zul"
+        ]
+      },
+      {
+        "args": [
+          "zaz",
+          "r",
+          "u"
+        ]
+      },
+      {
+        "args": [
+          "jacob",
+          "a",
+          "b",
+          "c",
+          "e"
+        ]
+      },
+      {
+        "args": [
+          "ZoZ eT Dovid oiME le METol.",
+          "o",
+          "a"
+        ]
+      },
+      {
+        "args": [
+          "wNcOre Un ExEmPle Pas Facilw a Ecrirw ",
+          "w",
+          "e"
+        ]
+      },
+      {
+        "args": [
+          "abc",
+          "",
+          "x"
+        ]
+      },
+      {
+        "args": [
+          "abc",
+          "a",
+          ""
+        ]
+      },
+      {
+        "args": [
+          "aaa",
+          "a",
+          "a"
+        ]
+      },
+      {
+        "args": []
+      },
+      {
+        "args": [
+          "abc",
+          "a"
+        ]
+      }
+    ]
+  },
+  "ulstr": {
+    "type": "program",
+    "files": [
+      "ulstr.c"
+    ],
+    "cases": [
+      {
+        "args": [
+          "L'eSPrit nE peUt plUs pRogResSer s'Il staGne et sI peRsIsTent VAnIte et auto-justification."
+        ]
+      },
+      {
+        "args": [
+          "S'enTOuRer dE sECreT eSt uN sIGnE De mAnQuE De coNNaiSSanCe.  "
+        ]
+      },
+      {
+        "args": [
+          "3:21 Ba  tOut  moUn ki Ka di KE m'en Ka fe fot"
+        ]
+      },
+      {
+        "args": [
+          ""
+        ]
+      },
+      {
+        "args": [
+          "Hello 42!\t"
+        ]
+      },
+      {
+        "args": []
+      }
+    ]
+  },
+  "ft_putstr": {
+    "type": "function",
+    "files": [
+      "ft_putstr.c"
+    ],
+    "harness": "ft_putstr.c",
+    "test_count": 4
+  },
+  "ft_strcpy": {
+    "type": "function",
+    "files": [
+      "ft_strcpy.c"
+    ],
+    "harness": "ft_strcpy.c",
+    "test_count": 4
+  },
+  "ft_strlen": {
+    "type": "function",
+    "files": [
+      "ft_strlen.c"
+    ],
+    "harness": "ft_strlen.c",
+    "test_count": 4
+  },
+  "ft_swap": {
+    "type": "function",
+    "files": [
+      "ft_swap.c"
+    ],
+    "harness": "ft_swap.c",
+    "test_count": 3
+  },
+  "alpha_mirror": {
+    "type": "program",
+    "files": [
+      "alpha_mirror.c"
+    ],
+    "cases": [
+      {
+        "args": [
+          "abc"
+        ]
+      },
+      {
+        "args": [
+          "My horse is Amazing."
+        ]
+      },
+      {
+        "args": [
+          ""
+        ]
+      },
+      {
+        "args": [
+          "aAzZ 42!"
+        ]
+      },
+      {
+        "args": []
+      }
+    ]
+  },
+  "camel_to_snake": {
+    "type": "program",
+    "files": [
+      "camel_to_snake.c"
+    ],
+    "cases": [
+      {
+        "args": [
+          "hereIsACamelCaseWord"
+        ]
+      },
+      {
+        "args": [
+          "helloWorld"
+        ]
+      },
+      {
+        "args": [
+          "abc"
+        ]
+      },
+      {
+        "args": [
+          "aBcD"
+        ]
+      },
+      {
+        "args": [
+          ""
+        ]
+      },
+      {
+        "args": []
+      }
+    ]
+  },
+  "do_op": {
+    "type": "program",
+    "files": [
+      "do_op.c"
+    ],
+    "cases": [
+      {
+        "args": [
+          "123",
+          "*",
+          "456"
+        ]
+      },
+      {
+        "args": [
+          "9828",
+          "/",
+          "234"
+        ]
+      },
+      {
+        "args": [
+          "1",
+          "+",
+          "-43"
+        ]
+      },
+      {
+        "args": [
+          "42",
+          "%",
+          "5"
+        ]
+      },
+      {
+        "args": [
+          "7",
+          "/",
+          "2"
+        ]
+      },
+      {
+        "args": [
+          "-7",
+          "/",
+          "2"
+        ]
+      },
+      {
+        "args": [
+          "0",
+          "*",
+          "5"
+        ]
+      },
+      {
+        "args": [
+          "100",
+          "-",
+          "200"
+        ]
+      },
+      {
+        "args": [
+          "0",
+          "+",
+          "0"
+        ]
+      },
+      {
+        "args": [
+          "-5",
+          "*",
+          "-5"
+        ]
+      },
+      {
+        "args": [
+          "-7",
+          "%",
+          "2"
+        ]
+      },
+      {
+        "args": [
+          "10",
+          "/",
+          "3"
+        ]
+      },
+      {
+        "args": []
+      },
+      {
+        "args": [
+          "1",
+          "+",
+          "2",
+          "3"
+        ]
+      }
+    ]
+  },
+  "inter": {
+    "type": "program",
+    "files": [
+      "inter.c"
+    ],
+    "cases": [
+      {
+        "args": [
+          "padinton",
+          "paqefwtdjetyiytjneytjoeyjnejeyj"
+        ]
+      },
+      {
+        "args": [
+          "dddf6vewg64f",
+          "gtwthgdwthdwgefewehgwrekhwjwi"
+        ]
+      },
+      {
+        "args": [
+          "rien",
+          "cettephrasenecomparerien"
+        ]
+      },
+      {
+        "args": [
+          "aaaa",
+          "aa"
+        ]
+      },
+      {
+        "args": [
+          "abc",
+          "xyz"
+        ]
+      },
+      {
+        "args": [
+          "",
+          "abc"
+        ]
+      },
+      {
+        "args": [
+          "abc",
+          ""
+        ]
+      },
+      {
+        "args": []
+      },
+      {
+        "args": [
+          "rien"
+        ]
+      }
+    ]
+  },
+  "last_word": {
+    "type": "program",
+    "files": [
+      "last_word.c"
+    ],
+    "cases": [
+      {
+        "args": [
+          "FOR PONY"
+        ]
+      },
+      {
+        "args": [
+          "this        ...       is sparta, then again, maybe    not"
+        ]
+      },
+      {
+        "args": [
+          "   "
+        ]
+      },
+      {
+        "args": [
+          "a",
+          "b"
+        ]
+      },
+      {
+        "args": [
+          "  lorem,ipsum  "
+        ]
+      },
+      {
+        "args": [
+          ""
+        ]
+      },
+      {
+        "args": [
+          "one"
+        ]
+      },
+      {
+        "args": [
+          "a\tb\tc"
+        ]
+      },
+      {
+        "args": []
+      }
+    ]
+  },
+  "snake_to_camel": {
+    "type": "program",
+    "files": [
+      "snake_to_camel.c"
+    ],
+    "cases": [
+      {
+        "args": [
+          "here_is_a_snake_case_word"
+        ]
+      },
+      {
+        "args": [
+          "hello_world"
+        ]
+      },
+      {
+        "args": [
+          "a_b_c"
+        ]
+      },
+      {
+        "args": [
+          "abc"
+        ]
+      },
+      {
+        "args": [
+          ""
+        ]
+      },
+      {
+        "args": []
+      }
+    ]
+  },
+  "union": {
+    "type": "program",
+    "files": [
+      "union.c"
+    ],
+    "cases": [
+      {
+        "args": [
+          "zpadinton",
+          "paqefwtdjetyiytjneytjoeyjnejeyj"
+        ]
+      },
+      {
+        "args": [
+          "ddf6vewg64f",
+          "gtwthgdwthdwfteewhrtag6h4ffdhsd"
+        ]
+      },
+      {
+        "args": [
+          "rien",
+          "cette phrase ne cache rien"
+        ]
+      },
+      {
+        "args": [
+          "aaaa",
+          "aa"
+        ]
+      },
+      {
+        "args": [
+          "",
+          "abc"
+        ]
+      },
+      {
+        "args": [
+          "abc",
+          ""
+        ]
+      },
+      {
+        "args": []
+      },
+      {
+        "args": [
+          "rien"
+        ]
+      }
+    ]
+  },
+  "wdmatch": {
+    "type": "program",
+    "files": [
+      "wdmatch.c"
+    ],
+    "cases": [
+      {
+        "args": [
+          "faya",
+          "fgvvfdxcacpolhyghbreda"
+        ]
+      },
+      {
+        "args": [
+          "faya",
+          "fgvvfdxcacpolhyghbred"
+        ]
+      },
+      {
+        "args": [
+          "quarante deux",
+          "qfqfsudf arzgsayns tsregfdgs sjytdekuoixq "
+        ]
+      },
+      {
+        "args": [
+          "error",
+          "rrerrrfiiljdfxjyuifrrvcoojh"
+        ]
+      },
+      {
+        "args": [
+          "",
+          "abc"
+        ]
+      },
+      {
+        "args": [
+          "abc",
+          "abc"
+        ]
+      },
+      {
+        "args": [
+          "abc",
+          "ab"
+        ]
+      },
+      {
+        "args": []
+      },
+      {
+        "args": [
+          "faya"
+        ]
+      }
+    ]
+  },
+  "ft_atoi": {
+    "type": "function",
+    "files": [
+      "ft_atoi.c"
+    ],
+    "harness": "ft_atoi.c",
+    "test_count": 11
+  },
+  "ft_strcmp": {
+    "type": "function",
+    "files": [
+      "ft_strcmp.c"
+    ],
+    "harness": "ft_strcmp.c",
+    "test_count": 9
+  },
+  "ft_strcspn": {
+    "type": "function",
+    "files": [
+      "ft_strcspn.c"
+    ],
+    "harness": "ft_strcspn.c",
+    "test_count": 8
+  },
+  "ft_strdup": {
+    "type": "function",
+    "files": [
+      "ft_strdup.c"
+    ],
+    "harness": "ft_strdup.c",
+    "test_count": 4
+  },
+  "ft_strpbrk": {
+    "type": "function",
+    "files": [
+      "ft_strpbrk.c"
+    ],
+    "harness": "ft_strpbrk.c",
+    "test_count": 7
+  },
+  "ft_strrev": {
+    "type": "function",
+    "files": [
+      "ft_strrev.c"
+    ],
+    "harness": "ft_strrev.c",
+    "test_count": 6
+  },
+  "ft_strspn": {
+    "type": "function",
+    "files": [
+      "ft_strspn.c"
+    ],
+    "harness": "ft_strspn.c",
+    "test_count": 7
+  },
+  "is_power_of_2": {
+    "type": "function",
+    "files": [
+      "is_power_of_2.c"
+    ],
+    "harness": "is_power_of_2.c",
+    "test_count": 10
+  },
+  "max": {
+    "type": "function",
+    "files": [
+      "max.c"
+    ],
+    "harness": "max.c",
+    "test_count": 7
+  },
+  "print_bits": {
+    "type": "function",
+    "files": [
+      "print_bits.c"
+    ],
+    "harness": "print_bits.c",
+    "test_count": 7
+  },
+  "reverse_bits": {
+    "type": "function",
+    "files": [
+      "reverse_bits.c"
+    ],
+    "harness": "reverse_bits.c",
+    "test_count": 7
+  },
+  "swap_bits": {
+    "type": "function",
+    "files": [
+      "swap_bits.c"
+    ],
+    "harness": "swap_bits.c",
+    "test_count": 6
+  },
+  "add_prime_sum": {
+    "type": "program",
+    "files": [
+      "add_prime_sum.c"
+    ],
+    "cases": [
+      {
+        "args": [
+          "5"
+        ]
+      },
+      {
+        "args": [
+          "7"
+        ]
+      },
+      {
+        "args": [
+          "0"
+        ]
+      },
+      {
+        "args": [
+          "1"
+        ]
+      },
+      {
+        "args": [
+          "2"
+        ]
+      },
+      {
+        "args": [
+          "3"
+        ]
+      },
+      {
+        "args": [
+          "4"
+        ]
+      },
+      {
+        "args": [
+          "10"
+        ]
+      },
+      {
+        "args": [
+          "97"
+        ]
+      },
+      {
+        "args": [
+          "100"
+        ]
+      },
+      {
+        "args": []
+      },
+      {
+        "args": [
+          "42",
+          "21"
+        ]
+      }
+    ]
+  },
+  "epur_str": {
+    "type": "program",
+    "files": [
+      "epur_str.c"
+    ],
+    "cases": [
+      {
+        "args": [
+          "See? It's easy to print the same thing"
+        ]
+      },
+      {
+        "args": [
+          " this        time it      will     be    more complex  . "
+        ]
+      },
+      {
+        "args": [
+          "No S*** Sherlock...",
+          "nAw S*** ShErLaWQ..."
+        ]
+      },
+      {
+        "args": [
+          ""
+        ]
+      },
+      {
+        "args": [
+          "\t \t"
+        ]
+      },
+      {
+        "args": [
+          "one two"
+        ]
+      },
+      {
+        "args": []
+      }
+    ]
+  },
+  "expand_str": {
+    "type": "program",
+    "files": [
+      "expand_str.c"
+    ],
+    "cases": [
+      {
+        "args": [
+          "See? It's easy to print the same thing"
+        ]
+      },
+      {
+        "args": [
+          " this        time it      will     be    more complex  "
+        ]
+      },
+      {
+        "args": [
+          "No S*** Sherlock...",
+          "nAw S*** ShErLaWQ..."
+        ]
+      },
+      {
+        "args": [
+          ""
+        ]
+      },
+      {
+        "args": [
+          "\t \t"
+        ]
+      },
+      {
+        "args": [
+          "one two"
+        ]
+      },
+      {
+        "args": []
+      }
+    ]
+  },
+  "hidenp": {
+    "type": "program",
+    "files": [
+      "hidenp.c"
+    ],
+    "cases": [
+      {
+        "args": [
+          "fgex.;",
+          "tyf34gdgf;'ektufjhgdgex.;.;rtjynur6"
+        ]
+      },
+      {
+        "args": [
+          "abc",
+          "2altrb53c.sse"
+        ]
+      },
+      {
+        "args": [
+          "abc",
+          "btarc"
+        ]
+      },
+      {
+        "args": [
+          "",
+          "abc"
+        ]
+      },
+      {
+        "args": [
+          "abc",
+          "abc"
+        ]
+      },
+      {
+        "args": [
+          "abc",
+          "ab"
+        ]
+      },
+      {
+        "args": []
+      },
+      {
+        "args": [
+          "abc"
+        ]
+      }
+    ]
+  },
+  "paramsum": {
+    "type": "program",
+    "files": [
+      "paramsum.c"
+    ],
+    "cases": [
+      {
+        "args": []
+      },
+      {
+        "args": [
+          "one"
+        ]
+      },
+      {
+        "args": [
+          "1",
+          "2",
+          "3",
+          "5",
+          "7",
+          "24"
+        ]
+      },
+      {
+        "args": [
+          "hello world",
+          "x"
+        ]
+      },
+      {
+        "args": [
+          "a",
+          "b",
+          "c",
+          "d",
+          "e",
+          "f",
+          "g",
+          "h",
+          "i",
+          "j"
+        ]
+      }
+    ]
+  },
+  "pgcd": {
+    "type": "program",
+    "files": [
+      "pgcd.c"
+    ],
+    "cases": [
+      {
+        "args": [
+          "42",
+          "10"
+        ]
+      },
+      {
+        "args": [
+          "42",
+          "12"
+        ]
+      },
+      {
+        "args": [
+          "14",
+          "77"
+        ]
+      },
+      {
+        "args": [
+          "17",
+          "3"
+        ]
+      },
+      {
+        "args": [
+          "1",
+          "1"
+        ]
+      },
+      {
+        "args": [
+          "100",
+          "75"
+        ]
+      },
+      {
+        "args": []
+      },
+      {
+        "args": [
+          "42",
+          "10",
+          "5"
+        ]
+      }
+    ]
+  },
+  "print_hex": {
+    "type": "program",
+    "files": [
+      "print_hex.c"
+    ],
+    "cases": [
+      {
+        "args": [
+          "10"
+        ]
+      },
+      {
+        "args": [
+          "255"
+        ]
+      },
+      {
+        "args": [
+          "5156454"
+        ]
+      },
+      {
+        "args": [
+          "0"
+        ]
+      },
+      {
+        "args": [
+          "42"
+        ]
+      },
+      {
+        "args": []
+      },
+      {
+        "args": [
+          "10",
+          "20"
+        ]
+      },
+      {
+        "args": [
+          "1"
+        ]
+      },
+      {
+        "args": [
+          "16"
+        ]
+      }
+    ]
+  },
+  "rstr_capitalizer": {
+    "type": "program",
+    "files": [
+      "rstr_capitalizer.c"
+    ],
+    "cases": [
+      {
+        "args": []
+      },
+      {
+        "args": [
+          "a FiRSt LiTTlE TESt"
+        ]
+      },
+      {
+        "args": [
+          "SecONd teST A LITtle BiT   Moar comPLEX",
+          "   But... This iS not THAT COMPLEX",
+          "     Okay, this is the last 1239809147801 but not    the least    t"
+        ]
+      },
+      {
+        "args": [
+          "hello"
+        ]
+      },
+      {
+        "args": [
+          "123",
+          "a b c"
+        ]
+      },
+      {
+        "args": [
+          "   "
+        ]
+      },
+      {
+        "args": [
+          "a"
+        ]
+      },
+      {
+        "args": [
+          "But..."
+        ]
+      }
+    ]
+  },
+  "str_capitalizer": {
+    "type": "program",
+    "files": [
+      "str_capitalizer.c"
+    ],
+    "cases": [
+      {
+        "args": []
+      },
+      {
+        "args": [
+          "a FiRSt LiTTlE TESt"
+        ]
+      },
+      {
+        "args": [
+          "__SecONd teST A LITtle BiT   Moar comPLEX",
+          "   But... This iS not THAT COMPLEX",
+          "     Okay, this is the last 1239809147801 but not    the least    t"
+        ]
+      },
+      {
+        "args": [
+          "hello"
+        ]
+      },
+      {
+        "args": [
+          "123",
+          "a b c"
+        ]
+      },
+      {
+        "args": [
+          "   "
+        ]
+      },
+      {
+        "args": [
+          "a"
+        ]
+      },
+      {
+        "args": [
+          "But..."
+        ]
+      }
+    ]
+  },
+  "tab_mult": {
+    "type": "program",
+    "files": [
+      "tab_mult.c"
+    ],
+    "cases": [
+      {
+        "args": [
+          "9"
+        ]
+      },
+      {
+        "args": [
+          "19"
+        ]
+      },
+      {
+        "args": [
+          "1"
+        ]
+      },
+      {
+        "args": [
+          "42"
+        ]
+      },
+      {
+        "args": []
+      },
+      {
+        "args": [
+          "9",
+          "3"
+        ]
+      }
+    ]
+  },
+  "ft_atoi_base": {
+    "type": "function",
+    "files": [
+      "ft_atoi_base.c"
+    ],
+    "harness": "ft_atoi_base.c",
+    "test_count": 14
+  },
+  "ft_list_size": {
+    "type": "function",
+    "files": [
+      "ft_list_size.c"
+    ],
+    "harness": "ft_list_size.c",
+    "test_count": 3,
+    "headers": [
+      "ft_list.h"
+    ]
+  },
+  "ft_range": {
+    "type": "function",
+    "files": [
+      "ft_range.c"
+    ],
+    "harness": "ft_range.c",
+    "test_count": 7
+  },
+  "ft_rrange": {
+    "type": "function",
+    "files": [
+      "ft_rrange.c"
+    ],
+    "harness": "ft_rrange.c",
+    "test_count": 7
+  },
+  "lcm": {
+    "type": "function",
+    "files": [
+      "lcm.c"
+    ],
+    "harness": "lcm.c",
+    "test_count": 10
+  },
+  "flood_fill": {
+    "type": "function",
+    "files": [
+      "flood_fill.c"
+    ],
+    "harness": "flood_fill.c",
+    "test_count": 6,
+    "headers": [
+      "flood_fill.h"
+    ]
+  },
+  "fprime": {
+    "type": "program",
+    "files": [
+      "fprime.c"
+    ],
+    "cases": [
+      {
+        "args": [
+          "225225"
+        ]
+      },
+      {
+        "args": [
+          "8333325"
+        ]
+      },
+      {
+        "args": [
+          "9539"
+        ]
+      },
+      {
+        "args": [
+          "804577"
+        ]
+      },
+      {
+        "args": [
+          "42"
+        ]
+      },
+      {
+        "args": [
+          "1"
+        ]
+      },
+      {
+        "args": [
+          "2"
+        ]
+      },
+      {
+        "args": [
+          "4"
+        ]
+      },
+      {
+        "args": [
+          "100"
+        ]
+      },
+      {
+        "args": []
+      },
+      {
+        "args": [
+          "42",
+          "21"
+        ]
+      }
+    ]
+  },
+  "ft_itoa": {
+    "type": "function",
+    "files": [
+      "ft_itoa.c"
+    ],
+    "harness": "ft_itoa.c",
+    "test_count": 9
+  },
+  "ft_list_foreach": {
+    "type": "function",
+    "files": [
+      "ft_list_foreach.c"
+    ],
+    "harness": "ft_list_foreach.c",
+    "test_count": 3,
+    "headers": [
+      "ft_list.h"
+    ]
+  },
+  "ft_list_remove_if": {
+    "type": "function",
+    "files": [
+      "ft_list_remove_if.c"
+    ],
+    "harness": "ft_list_remove_if.c",
+    "test_count": 5,
+    "headers": [
+      "ft_list.h"
+    ]
+  },
+  "ft_split": {
+    "type": "function",
+    "files": [
+      "ft_split.c"
+    ],
+    "harness": "ft_split.c",
+    "test_count": 8
+  },
+  "rev_wstr": {
+    "type": "program",
+    "files": [
+      "rev_wstr.c"
+    ],
+    "cases": [
+      {
+        "args": [
+          "You hate people! But I love gatherings. Isn't it ironic?"
+        ]
+      },
+      {
+        "args": [
+          "abcdefghijklm"
+        ]
+      },
+      {
+        "args": [
+          "Wingardium Leviosa"
+        ]
+      },
+      {
+        "args": [
+          ""
+        ]
+      },
+      {
+        "args": [
+          "one"
+        ]
+      },
+      {
+        "args": [
+          "a b"
+        ]
+      },
+      {
+        "args": []
+      },
+      {
+        "args": [
+          "a",
+          "b"
+        ]
+      }
+    ]
+  },
+  "rostring": {
+    "type": "program",
+    "files": [
+      "rostring.c"
+    ],
+    "cases": [
+      {
+        "args": [
+          "abc   "
+        ]
+      },
+      {
+        "args": [
+          "Que la      lumiere soit et la lumiere fut"
+        ]
+      },
+      {
+        "args": [
+          "     AkjhZ zLKIJz , 23y"
+        ]
+      },
+      {
+        "args": [
+          "first",
+          "2",
+          "11000000"
+        ]
+      },
+      {
+        "args": [
+          ""
+        ]
+      },
+      {
+        "args": [
+          "one"
+        ]
+      },
+      {
+        "args": [
+          "a b c"
+        ]
+      },
+      {
+        "args": [
+          "  a  b  "
+        ]
+      },
+      {
+        "args": []
+      }
+    ]
+  },
+  "sort_int_tab": {
+    "type": "function",
+    "files": [
+      "sort_int_tab.c"
+    ],
+    "harness": "sort_int_tab.c",
+    "test_count": 6
+  },
+  "sort_list": {
+    "type": "function",
+    "files": [
+      "sort_list.c"
+    ],
+    "harness": "sort_list.c",
+    "test_count": 4,
+    "headers": [
+      "list.h"
+    ]
+  },
+  "options": {
+    "type": "program",
+    "files": [
+      "options.c"
+    ],
+    "cases": [
+      {
+        "args": []
+      },
+      {
+        "args": [
+          "-abc",
+          "-ijk"
+        ]
+      },
+      {
+        "args": [
+          "-z"
+        ]
+      },
+      {
+        "args": [
+          "-abc",
+          "-hijk"
+        ]
+      },
+      {
+        "args": [
+          "-%"
+        ]
+      },
+      {
+        "args": [
+          "-a"
+        ]
+      },
+      {
+        "args": [
+          "-a",
+          "-b",
+          "-c"
+        ]
+      },
+      {
+        "args": [
+          "-abcdefg"
+        ]
+      },
+      {
+        "args": [
+          "-h"
+        ]
+      },
+      {
+        "args": [
+          "-A"
+        ]
+      },
+      {
+        "args": [
+          "-abc",
+          "-%"
+        ]
+      }
+    ]
+  }
+}

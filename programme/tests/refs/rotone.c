@@ -1,0 +1,24 @@
+#include <unistd.h>
+
+int	main(int argc, char **argv)
+{
+	int		i;
+	char	c;
+
+	if (argc == 2)
+	{
+		i = 0;
+		while (argv[1][i])
+		{
+			c = argv[1][i];
+			if (c >= 'a' && c <= 'z')
+				c = 'a' + (c - 'a' + 1) % 26;
+			else if (c >= 'A' && c <= 'Z')
+				c = 'A' + (c - 'A' + 1) % 26;
+			(void)write(1, &c, 1);
+			i++;
+		}
+	}
+	(void)write(1, "\n", 1);
+	return (0);
+}
