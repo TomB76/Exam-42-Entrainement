@@ -1,10 +1,17 @@
 # print_bits
 
+- **Rank** : 02
 - **Niveau** : 2
 - **Difficulté** : medium
+- **Langage** : C
 - **Fichier attendu** : `print_bits.c`
-- **Fonctions autorisées** : `write`
-- **Prototype** : `void print_bits(unsigned char octet);`
+- **Contraintes** : Fonctions autorisées : write
+
+## Prototype
+
+```c
+void print_bits(unsigned char octet);
+```
 
 ## Sujet (français)
 

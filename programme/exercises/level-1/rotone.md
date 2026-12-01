@@ -1,10 +1,17 @@
 # rotone
 
+- **Rank** : 02
 - **Niveau** : 1
 - **Difficulté** : easy
+- **Langage** : C
 - **Fichier attendu** : `rotone.c`
-- **Fonctions autorisées** : `write`
-- **Prototype** : `int main(int argc, char **argv);`
+- **Contraintes** : Fonctions autorisées : write
+
+## Prototype
+
+```c
+int main(int argc, char **argv);
+```
 
 ## Sujet (français)
 

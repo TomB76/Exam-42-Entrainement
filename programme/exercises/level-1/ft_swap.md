@@ -1,10 +1,17 @@
 # ft_swap
 
+- **Rank** : 02
 - **Niveau** : 1
 - **Difficulté** : easy
+- **Langage** : C
 - **Fichier attendu** : `ft_swap.c`
-- **Fonctions autorisées** : `aucune`
-- **Prototype** : `void ft_swap(int *a, int *b);`
+- **Contraintes** : Fonctions autorisées : aucune
+
+## Prototype
+
+```c
+void ft_swap(int *a, int *b);
+```
 
 ## Sujet (français)
 

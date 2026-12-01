@@ -1,10 +1,17 @@
 # ft_list_remove_if
 
+- **Rank** : 02
 - **Niveau** : 4
 - **Difficulté** : hard
+- **Langage** : C
 - **Fichier attendu** : `ft_list_remove_if.c`
-- **Fonctions autorisées** : `free`
-- **Prototype** : `void ft_list_remove_if(t_list **begin_list, void *data_ref, int (*cmp)());`
+- **Contraintes** : Fonctions autorisées : free
+
+## Prototype
+
+```c
+void ft_list_remove_if(t_list **begin_list, void *data_ref, int (*cmp)());
+```
 
 ## Sujet (français)
 

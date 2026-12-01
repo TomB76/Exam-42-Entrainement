@@ -1,10 +1,17 @@
 # ft_strlen
 
+- **Rank** : 02
 - **Niveau** : 1
 - **Difficulté** : easy
+- **Langage** : C
 - **Fichier attendu** : `ft_strlen.c`
-- **Fonctions autorisées** : `aucune`
-- **Prototype** : `int ft_strlen(char *str);`
+- **Contraintes** : Fonctions autorisées : aucune
+
+## Prototype
+
+```c
+int ft_strlen(char *str);
+```
 
 ## Sujet (français)
 

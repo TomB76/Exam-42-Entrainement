@@ -1,10 +1,17 @@
 # pgcd
 
+- **Rank** : 02
 - **Niveau** : 3
 - **Difficulté** : medium
+- **Langage** : C
 - **Fichier attendu** : `pgcd.c`
-- **Fonctions autorisées** : `printf, atoi, malloc, free`
-- **Prototype** : `int main(int argc, char **argv);`
+- **Contraintes** : Fonctions autorisées : printf, atoi, malloc, free
+
+## Prototype
+
+```c
+int main(int argc, char **argv);
+```
 
 ## Sujet (français)
 

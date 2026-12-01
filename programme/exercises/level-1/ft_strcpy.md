@@ -1,10 +1,17 @@
 # ft_strcpy
 
+- **Rank** : 02
 - **Niveau** : 1
 - **Difficulté** : easy
+- **Langage** : C
 - **Fichier attendu** : `ft_strcpy.c`
-- **Fonctions autorisées** : `aucune`
-- **Prototype** : `char *ft_strcpy(char *s1, char *s2);`
+- **Contraintes** : Fonctions autorisées : aucune
+
+## Prototype
+
+```c
+char *ft_strcpy(char *s1, char *s2);
+```
 
 ## Sujet (français)
 

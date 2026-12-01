@@ -1,10 +1,17 @@
 # sort_list
 
+- **Rank** : 02
 - **Niveau** : 4
 - **Difficulté** : hard
+- **Langage** : C
 - **Fichier attendu** : `sort_list.c`
-- **Fonctions autorisées** : `aucune`
-- **Prototype** : `t_list *sort_list(t_list *lst, int (*cmp)(int, int));`
+- **Contraintes** : Fonctions autorisées : aucune
+
+## Prototype
+
+```c
+t_list *sort_list(t_list *lst, int (*cmp)(int, int));
+```
 
 ## Sujet (français)
 

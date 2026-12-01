@@ -1,10 +1,17 @@
 # lcm
 
+- **Rank** : 02
 - **Niveau** : 3
 - **Difficulté** : medium
+- **Langage** : C
 - **Fichier attendu** : `lcm.c`
-- **Fonctions autorisées** : `aucune`
-- **Prototype** : `unsigned int lcm(unsigned int a, unsigned int b);`
+- **Contraintes** : Fonctions autorisées : aucune
+
+## Prototype
+
+```c
+unsigned int lcm(unsigned int a, unsigned int b);
+```
 
 ## Sujet (français)
 

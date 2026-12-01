@@ -1,17 +1,26 @@
-# exam42 — simulateur d'examen Rank 02 (C)
+# Grademe — simulateur des exams du nouveau tronc commun
 
-Un simulateur local de l'**Exam Rank 02** de 42, construit à partir des
-58 sujets C publiés sur [rank02.42exam.net](https://rank02.42exam.net/).
+Un simulateur local des **Exam Rank 02 à 06** de 42, construit à partir des
+sujets publiés sur [42exam.net](https://42exam.net/) :
+
+| Rank | Langage | Exercices | Niveaux à valider |
+|------|---------|-----------|-------------------|
+| [Rank 02](programme/EXERCICES.md) | C | 58 | 4 |
+| [Rank 03](programme/EXERCICES_RANK03.md) | Python 3 | 14 | 6 |
+| [Rank 04](programme/EXERCICES_RANK04.md) | Python 3 | 7 | 4 |
+| [Rank 05](programme/EXERCICES_RANK05.md) | Python 3 | 8 | 3 |
+| [Rank 06](programme/EXERCICES_RANK06.md) | Python 3 | 9 | 2 |
+| **Total** | | **96** | |
 
 Le déroulé reprend celui de l'exam shell :
 
-- **4 niveaux**, un exercice tiré au hasard par niveau ;
+- un exercice tiré au hasard par niveau ;
+- un nombre de niveaux variable selon le rank ;
 - **4 heures** par défaut (configurable) ;
 - un rendu à écrire dans `session/rendu/<exercice>/` ;
-- une commande `grademe` qui compile, exécute des tests cachés et compare
-  la sortie attendue ;
+- une commande `grademe` qui teste le rendu ;
 - passage au niveau suivant **uniquement** si tous les tests passent ;
-- examen réussi après **4/4 niveaux validés**.
+- examen réussi après avoir validé tous les niveaux du rank.
 
 > Projet non officiel, sans affiliation avec 42. Les sujets appartiennent à
 > leurs auteurs ; ils sont ici regroupés pour l'entraînement.
@@ -20,11 +29,10 @@ Le déroulé reprend celui de l'exam shell :
 
 ## Prérequis
 
-- Python 3.9+
-- `gcc` (ou `cc`), avec `-std=c99`
+- Python 3.9+ (simulateur et ranks Python)
+- `gcc` ou `cc` pour le Rank 02 (C)
 - Linux / macOS
-- Facultatif : `norminette` (les erreurs de norme sont affichées mais ne
-  bloquent pas la validation)
+- Facultatif : `norminette` pour le Rank 02 (informative, non bloquante)
 
 Aucune dépendance Python externe.
 
@@ -32,33 +40,41 @@ Aucune dépendance Python externe.
 
 ## Démarrage rapide
 
-Toutes les commandes se lancent depuis la racine du projet (là où se trouve
-le lanceur `exam42`).
+Toutes les commandes se lancent depuis la racine du projet.
 
 ```bash
-# Examen complet, chronométré (4 h)
-./exam42 start
+./exam42 ranks          # voir les ranks disponibles
+./exam42 start          # menu interactif de choix du rank
+```
 
-# Afficher le sujet courant
-./exam42 subject
+Ou directement :
 
-# Écrire la solution
-nano session/rendu/first_word/first_word.c
+```bash
+./exam42 start --rank 2    # Rank 02 (C)
+./exam42 start --rank 3    # Rank 03 (Python)
+./exam42 start --rank 4    # Rank 04 (Python)
+./exam42 start --rank 5    # Rank 05 (Python)
+./exam42 start --rank 6    # Rank 06 (Python)
+```
 
-# Compiler + tester
-./exam42 grademe
+Pendant une session :
 
-# Voir le niveau, le chrono, les exercices validés
-./exam42 status
+```bash
+./exam42 subject       # sujet courant (français par défaut)
+./exam42 grademe       # tester le rendu
+./exam42 status        # rank, niveau, chrono
+./exam42 list          # exercices du rank courant
+./exam42 show <nom>    # sujet complet
+./exam42 new           # (entraînement) autre exercice
 ```
 
 `start` ouvre un shell interactif :
 
 ```
-exam42 L1/4 first_word > subject
-exam42 L1/4 first_word > grademe
-exam42 L1/4 first_word > status
-exam42 L1/4 first_word > quit
+exam42 R3 L1/6 py_bracket_validator > subject
+exam42 R3 L1/6 py_bracket_validator > grademe
+exam42 R3 L1/6 py_bracket_validator > status
+exam42 R3 L1/6 py_bracket_validator > quit
 ```
 
 Quitter le shell **ne met pas fin** à l'examen : le chrono continue. Pour
@@ -68,30 +84,14 @@ reprendre :
 ./exam42
 ```
 
-### Langue des sujets
-
-Les sujets sont affichés **en français par défaut** (traduction non
-officielle). L'original anglais reste disponible :
-
-```bash
-./exam42 subject --en       # sujet courant en anglais
-./exam42 show ft_split --en # un sujet précis en anglais
-./exam42 --lang en start    # démarrer directement en anglais
-./exam42 --fr start         # revenir au français (défaut)
-```
-
-Chaque dossier d'exercice contient les deux versions :
-`subject.txt` (langue choisie au démarrage), `subject.fr.txt` et
-`subject.en.txt`. Les fiches `exercises/` sont bilingues.
-
 ### Entraînement libre
 
 ```bash
-# Sans chrono, sur un niveau donné
-./exam42 start --practice --level 2
+# Sans chrono, sur un rank et un niveau donnés
+./exam42 start --rank 3 --practice --level 2
 
 # Sur un exercice précis
-./exam42 start --practice --exercise ft_split
+./exam42 start --rank 3 --practice --exercise py_anagram
 
 # Autre exercice du même niveau
 ./exam42 new
@@ -99,22 +99,38 @@ Chaque dossier d'exercice contient les deux versions :
 
 ---
 
+## Choisir un rank
+
+```bash
+./exam42 ranks                  # tableau des ranks
+./exam42 start                  # menu interactif
+./exam42 start --rank 5         # choix direct
+./exam42 list --rank 4          # sujets du Rank 04
+./exam42 list 2 --rank 3        # niveau 2 du Rank 03
+./exam42 show py_anagram --rank 3
+```
+
+Sans `--rank`, `list` utilise le rank de la session courante (ou le Rank 02).
+`show` cherche dans tous les ranks et demande `--rank` en cas d'ambiguïté.
+
+---
+
 ## Commandes
 
 | Commande | Effet |
 |----------|-------|
-| `./exam42 start` | nouvelle session d'examen (4 h) |
-| `./exam42 start --time 180` | examen de 3 h |
+| `./exam42 ranks` | liste les ranks et leurs counts |
+| `./exam42 start [--rank N]` | nouvelle session d'examen (4 h) |
+| `./exam42 start --rank N --time 180` | examen de 3 h |
 | `./exam42 start --seed 42` | exercices reproductibles |
 | `./exam42 start --force` | archive la session existante et recommence |
-| `./exam42 start --practice [--level N] [--exercise nom]` | entraînement sans chrono |
-| `./exam42 grademe` | compile et teste `session/rendu/<exercice>/` |
-| `./exam42 status` | état, niveau, chrono, validations |
-| `./exam42 subject` | sujet courant (français par défaut) |
-| `./exam42 subject --en` | sujet courant en anglais |
-| `./exam42 list [niveau]` | les 58 exercices, classés par niveau |
-| `./exam42 show <nom>` | sujet complet d'un exercice |
-| `./exam42 new [niveau]` | (entraînement) tirer un autre exercice |
+| `./exam42 start --rank N --practice [...]` | entraînement sans chrono |
+| `./exam42 grademe` | teste l'exercice courant |
+| `./exam42 status` | état, rank, niveau, chrono |
+| `./exam42 subject [--en]` | sujet courant |
+| `./exam42 list [niveau] [--rank N]` | exercices d'un rank |
+| `./exam42 show <nom> [--rank N]` | sujet complet |
+| `./exam42 new [niveau]` | (entraînement) autre exercice |
 | `./exam42 abort --force` | abandonner la session |
 | `./exam42 reset --force` | archiver la session courante |
 
@@ -123,77 +139,78 @@ Dans le shell : `subject`, `grademe`, `status`, `list`, `show`, `new`,
 
 ---
 
-## Règles de validation
+## Langue des sujets
 
-À chaque `grademe` :
-
-1. **Compilation** des fichiers attendus avec
-   `gcc -Wall -Wextra -Werror -std=c99`.
-   En cas d'échec, le rendu est refusé et les erreurs sont affichées.
-2. **Tests cachés** :
-   - pour les programmes : comparaison exacte de la sortie standard et du
-     code de retour, sur plusieurs jeux d'arguments (cas du sujet + cas
-     limites) ;
-   - pour les fonctions : un harnais C appelle la fonction sur plusieurs
-     entrées et compare la sortie à celle de la solution de référence.
-3. **Norminette** : si elle est installée, ses remarques sont affichées à
-   titre informatif (elles ne bloquent pas).
-4. Si tout passe : le niveau est validé, le dossier de l'exercice est
-   conservé et marqué `.validated`, et l'exercice du niveau suivant est tiré.
-5. Si un test échoue : l'exercice reste en cours, les détails du premier
-   échec sont affichés, et le chrono continue.
-
-La comparaison est faite **octet par octet**. Les caractères invisibles sont
-rendus explicitement (`\0`, `\t`, `\r`, `\xNN`) et, en cas de différence,
-un diagnostic hexadécimal indique le premier octet divergent.
-
-Un exercice déjà validé ne peut pas être rejoué dans la même session.
-Une session échouée ou terminée reste consultable ; pour recommencer :
+Les sujets sont affichés **en français par défaut**. L'original anglais reste
+disponible :
 
 ```bash
-./exam42 start --force
+./exam42 subject --en
+./exam42 show py_anagram --rank 3 --en
+./exam42 --lang en start --rank 4
+./exam42 --fr start --rank 2
 ```
 
-### Compilation plus souple
+Chaque dossier d'exercice contient `subject.txt` (langue choisie),
+`subject.fr.txt` et `subject.en.txt`. Les fiches `programme/exercises/` sont
+bilingues.
 
-Si tu veux désactiver `-Werror` (par exemple pour des paramètres non
-utilisés), lance les commandes avec :
+---
+
+## Règles de validation
+
+### Rank 02 (C)
+
+1. Compilation avec `gcc -Wall -Wextra -Werror -std=c99`.
+2. Tests cachés : comparaison exacte de la sortie standard et du code de
+   retour (programmes), ou harnais C (fonctions).
+3. Norminette informative si installée.
+4. Si tout passe : niveau validé, dossier conservé, exercice suivant tiré.
+
+### Ranks 03 à 06 (Python)
+
+1. Le fichier `.py` est importé par un harnais Python.
+2. Les **exemples du sujet** sont exécutés (appels de fonctions, méthodes,
+   classes) et comparés aux résultats attendus.
+3. Si un exemple échoue, le test est refusé et le détail est affiché.
+4. Si tout passe : niveau validé, dossier conservé, exercice suivant tiré.
+
+> Les ranks Python sont donc testés sur les exemples officiels du sujet, pas
+> sur des tests cachés supplémentaires. Le Rank 02 utilise, lui, des tests
+> cachés.
+
+La comparaison C est faite **octet par octet** ; les caractères invisibles
+sont rendus explicitement (`\0`, `\t`, `\r`, `\xNN`) avec un diagnostic
+hexadécimal. Un exercice déjà validé ne peut pas être rejoué dans la même
+session.
+
+### Compilation C plus souple
 
 ```bash
 EXAM42_NO_WERROR=1 ./exam42 grademe
-```
-
-Tu peux aussi choisir le compilateur :
-
-```bash
 CC=clang ./exam42 grademe
 ```
 
 ---
 
-## Tous les exercices par niveau
+## Tous les sujets
 
-Le fichier **[EXERCICES.md](EXERCICES.md)** contient les 58 exercices
-classés par niveau, avec un lien vers une fiche complète pour chacun
-(`exercises/level-N/nom.md`) : traduction française, original anglais,
-prototype, fonctions autorisées et exemples.
+- **[RANKS.md](programme/RANKS.md)** — vue d'ensemble des 5 ranks.
+- **[Rank 02](programme/EXERCICES.md)** — 58 exercices C.
+- **[Rank 03](programme/EXERCICES_RANK03.md)** — 14 exercices Python.
+- **[Rank 04](programme/EXERCICES_RANK04.md)** — 7 exercices Python.
+- **[Rank 05](programme/EXERCICES_RANK05.md)** — 8 exercices Python.
+- **[Rank 06](programme/EXERCICES_RANK06.md)** — 9 exercices Python.
 
-Répartition :
-
-| Niveau | Exercices |
-|--------|-----------|
-| 1 | 12 |
-| 2 | 20 |
-| 3 | 15 |
-| 4 | 11 |
-| **Total** | **58** |
+Chaque fiche contient la traduction française, l'original anglais, le
+prototype, les contraintes et les exemples.
 
 En terminal :
 
 ```bash
-./exam42 list          # tout
-./exam42 list 2        # niveau 2 seulement
-./exam42 show inter    # sujet complet de `inter`
+./exam42 list --rank 3
+./exam42 list 2 --rank 4
+./exam42 show py_bracket_validator --rank 3
 ```
 
 ---
@@ -202,87 +219,100 @@ En terminal :
 
 ```
 Grademe/
-├── exam42                       # lanceur (commande à utiliser)
+├── exam42                       # lanceur
+├── README.md                    # ce fichier
 ├── programme/                   # tout le programme exam42
-│   ├── exam42.py                # simulateur (session, chrono, grademe)
-│   ├── data/rank02.json         # 58 sujets (texte original + exemples)
-│   ├── data/translations_fr.json # traductions françaises
-│   ├── EXERCICES.md             # index par niveau
-│   ├── exercises/               # une fiche Markdown par exercice
-│   │   ├── level-1/
-│   │   ├── level-2/
-│   │   ├── level-3/
-│   │   └── level-4/
+│   ├── exam42.py                # simulateur multi-rank
+│   ├── data/
+│   │   ├── ranks.json           # metadata des ranks
+│   │   ├── rank02.json ... rank06.json
+│   │   └── translations_fr.json # traductions manuelles du Rank 02
+│   ├── RANKS.md                 # index des ranks
+│   ├── EXERCICES*.md            # index par rank
+│   ├── exercises/               # fiches Markdown
+│   │   ├── level-1/ ...         # Rank 02
+│   │   └── rank03/ ... rank06/  # autres ranks
 │   ├── tests/
-│   │   ├── specs.json           # type d'exercice + cas de test
-│   │   ├── refs/                # solutions de référence (SPOILER)
-│   │   ├── harness/             # harnais C des exercices de fonctions
-│   │   └── headers/             # ft_list.h, list.h, flood_fill.h
+│   │   ├── specs.json           # tests C du Rank 02
+│   │   ├── refs/                # solutions C de référence
+│   │   ├── harness/             # harnais C
+│   │   ├── headers/             # headers C fournis
+│   │   ├── python/runner.py     # harnais des exemples Python
+│   │   └── python_refs/         # solutions Python de référence
 │   ├── tools/
-│   │   ├── build_docs.py        # régénère EXERCICES.md et exercises/
-│   │   ├── scrape_rank02.py     # met à jour data/rank02.json
-│   │   └── selftest.py          # auto-test des 58 exercices
-│   └── src/data.js              # données brutes du site
+│   │   ├── build_docs.py
+│   │   ├── scrape_ranks.py      # met à jour les 5 ranks
+│   │   ├── scrape_rank02.py     # ancien scraper Rank 02
+│   │   └── selftest.py
+│   └── src/data.js              # données brutes du Rank 02
 ├── session/                     # session courante
 │   ├── state.json
-│   ├── subject.txt              # sujet courant
-│   ├── rendu/
-│   │   ├── first_word/          # un dossier par exercice
-│   │   │   ├── first_word.c
-│   │   │   └── subject.txt
-│   │   ├── ft_strlen/
-│   │   └── ...
+│   ├── subject.txt
+│   ├── rendu/<exercice>/        # un dossier par exercice
 │   └── .exam/                   # compilation interne
 └── archive/                     # anciennes sessions archivées
 ```
 
 Chaque exercice travaille dans son propre dossier
 `session/rendu/<nom_exercice>/`. Quand tu passes au niveau suivant, **le
-dossier précédent reste en place** : tu peux relire tes anciens fichiers.
-Un fichier `.validated` est ajouté dans les dossiers validés.
+dossier précédent reste en place**. Un fichier `.validated` est ajouté dans
+les dossiers validés.
 
-Les dossiers `session/` et `archive/` sont créés à l'usage. Les sessions
-précédentes sont déplacées dans `archive/` (par `start --force` ou `reset`).
+Les sessions précédentes sont déplacées dans `archive/` (par `start --force`
+ou `reset`).
 
 ### Fichiers fournis
 
-Certains sujets demandent un header. Le simulateur le place directement
-dans `session/rendu/<exercice>/` pour que tu puisses te concentrer sur le
-code :
+Pour le Rank 02, certains sujets demandent un header. Le simulateur le place
+dans `session/rendu/<exercice>/` :
 
 - `ft_list.h` pour `ft_list_size`, `ft_list_foreach`, `ft_list_remove_if` ;
 - `list.h` pour `sort_list` ;
 - `flood_fill.h` pour `flood_fill`.
 
-Pour `do_op`, le fichier attendu est `do_op.c` ; mets tout le programme
-dans ce fichier (pas de fichiers `.c` supplémentaires).
+Pour `do_op`, le fichier attendu est `do_op.c` ; mets tout le programme dans
+ce fichier (pas de fichiers `.c` supplémentaires).
 
 ---
+
+## Auto-test
+
+```bash
+python3 programme/tools/selftest.py
+```
+
+Le script utilise un dossier temporaire et ne touche pas à `session/`. Il
+vérifie les 96 exercices et un examen complet pour chacun des 5 ranks.
+
+Pour régénérer la documentation :
+
+```bash
+python3 programme/tools/build_docs.py
+```
 
 ## Mise à jour des sujets
 
 ```bash
-python3 programme/tools/scrape_rank02.py   # retélécharge data.js (Node.js requis)
-python3 programme/tools/build_docs.py      # régénère les fiches Markdown
+python3 programme/tools/scrape_ranks.py   # télécharge les ranks 02 à 06
+python3 programme/tools/build_docs.py     # régénère les fiches
+python3 programme/tools/selftest.py       # vérifie les 96 exercices
 ```
 
-Le simulateur lit `data/rank02.json`, `data/translations_fr.json` et
-`tests/specs.json`. Si le site ajoute de nouveaux exercices, il faudra ajouter
-leurs tests dans `tests/refs/`, `tests/harness/` et `tests/specs.json` pour
-qu'ils soient utilisables par `grademe`, ainsi que leur traduction dans
-`data/translations_fr.json`.
+Node.js est requis uniquement pour le scraper (conversion du JavaScript du
+site).
 
 ---
 
 ## Limites assumées
 
-- Les tests sont **locaux** : ils ne remplacent pas le vrai grader de 42.
-- Un exercice est validé sur la sortie standard et le code de retour ;
-  les fuites mémoire ne sont pas détectées.
+- Les tests Python sont basés sur les exemples des sujets, pas sur des tests
+  cachés supplémentaires.
+- Un exercice C est validé sur la sortie standard et le code de retour ; les
+  fuites mémoire ne sont pas détectées.
 - La norminette est informative, pas éliminatoire.
-- Le chrono est vérifié au début de chaque commande ; il ne s'affiche pas
-  en temps réel pendant que tu écris ton code.
-- Les solutions de référence sont présentes dans `tests/refs/` : ne les
+- Le chrono est vérifié au début de chaque commande ; il ne s'affiche pas en
+  temps réel pendant que tu écris ton code.
+- Les solutions de référence sont présentes dans `programme/tests/` : ne les
   ouvre pas si tu veux t'entraîner dans les conditions réelles.
 - Les traductions françaises sont non officielles ; en cas de doute, le texte
   anglais de 42 fait foi (`--en`).

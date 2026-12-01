@@ -1,10 +1,17 @@
 # reverse_bits
 
+- **Rank** : 02
 - **Niveau** : 2
 - **Difficulté** : medium
+- **Langage** : C
 - **Fichier attendu** : `reverse_bits.c`
-- **Fonctions autorisées** : `aucune`
-- **Prototype** : `unsigned char reverse_bits(unsigned char octet);`
+- **Contraintes** : Fonctions autorisées : aucune
+
+## Prototype
+
+```c
+unsigned char reverse_bits(unsigned char octet);
+```
 
 ## Sujet (français)
 

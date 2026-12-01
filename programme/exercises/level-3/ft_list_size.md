@@ -1,10 +1,17 @@
 # ft_list_size
 
+- **Rank** : 02
 - **Niveau** : 3
 - **Difficulté** : medium
+- **Langage** : C
 - **Fichier attendu** : `ft_list_size.c`
-- **Fonctions autorisées** : `aucune`
-- **Prototype** : `int ft_list_size(t_list *begin_list);`
+- **Contraintes** : Fonctions autorisées : aucune
+
+## Prototype
+
+```c
+int ft_list_size(t_list *begin_list);
+```
 
 ## Sujet (français)
 

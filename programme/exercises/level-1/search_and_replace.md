@@ -1,10 +1,17 @@
 # search_and_replace
 
+- **Rank** : 02
 - **Niveau** : 1
 - **Difficulté** : easy
+- **Langage** : C
 - **Fichier attendu** : `search_and_replace.c`
-- **Fonctions autorisées** : `write, exit`
-- **Prototype** : `int main(int argc, char **argv);`
+- **Contraintes** : Fonctions autorisées : write, exit
+
+## Prototype
+
+```c
+int main(int argc, char **argv);
+```
 
 ## Sujet (français)
 

@@ -1,10 +1,17 @@
 # ft_rrange
 
+- **Rank** : 02
 - **Niveau** : 3
 - **Difficulté** : medium
+- **Langage** : C
 - **Fichier attendu** : `ft_rrange.c`
-- **Fonctions autorisées** : `malloc`
-- **Prototype** : `int *ft_rrange(int start, int end);`
+- **Contraintes** : Fonctions autorisées : malloc
+
+## Prototype
+
+```c
+int *ft_rrange(int start, int end);
+```
 
 ## Sujet (français)
 

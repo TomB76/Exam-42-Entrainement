@@ -1,10 +1,17 @@
 # tab_mult
 
+- **Rank** : 02
 - **Niveau** : 3
 - **Difficulté** : medium
+- **Langage** : C
 - **Fichier attendu** : `tab_mult.c`
-- **Fonctions autorisées** : `write`
-- **Prototype** : `int main(int argc, char **argv);`
+- **Contraintes** : Fonctions autorisées : write
+
+## Prototype
+
+```c
+int main(int argc, char **argv);
+```
 
 ## Sujet (français)
 

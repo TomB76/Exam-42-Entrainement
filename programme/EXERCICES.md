@@ -1,15 +1,15 @@
-# Rank 02 — les 58 exercices, classés par niveau
+# Rank 02 — C : les 58 exercices, classés par niveau
 
-Sujets C récupérés depuis [rank02.42exam.net](https://rank02.42exam.net/) (version du site : 2.2.0).
+Sujets récupérés depuis [https://rank02.42exam.net/](https://rank02.42exam.net/).
 
-Chaque fiche contient la traduction française du sujet, l'original anglais, le prototype et les exemples. Le simulateur `./exam42` utilise ces mêmes sujets avec des tests cachés.
+Chaque fiche contient la traduction française du sujet, l'original anglais, le prototype et les exemples. Le simulateur `./exam42` utilise ces sujets pour l'examen.
 
 ## Sommaire
 
-- [Niveau 1 — bases](#niveau-1) — 12 exercices
-- [Niveau 2 — chaînes et bits](#niveau-2) — 20 exercices
-- [Niveau 3 — algorithmes](#niveau-3) — 15 exercices
-- [Niveau 4 — listes et avancé](#niveau-4) — 11 exercices
+- [Niveau 1](#niveau-1) — 12 exercices
+- [Niveau 2](#niveau-2) — 20 exercices
+- [Niveau 3](#niveau-3) — 15 exercices
+- [Niveau 4](#niveau-4) — 11 exercices
 
 ---
 
@@ -36,7 +36,7 @@ Chaque fiche contient la traduction française du sujet, l'original anglais, le 
 
 ## Niveau 2
 
-**20 exercices.** chaînes et bits.
+**20 exercices.** chaînes et structures.
 
 | # | Exercice | Fichier | Difficulté | Prototype |
 |---|----------|---------|------------|-----------|
@@ -89,7 +89,7 @@ Chaque fiche contient la traduction française du sujet, l'original anglais, le 
 
 ## Niveau 4
 
-**11 exercices.** listes et avancé.
+**11 exercices.** avancé.
 
 | # | Exercice | Fichier | Difficulté | Prototype |
 |---|----------|---------|------------|-----------|
@@ -110,10 +110,11 @@ Chaque fiche contient la traduction française du sujet, l'original anglais, le 
 ## Utiliser le simulateur
 
 ```bash
-./exam42 start              # examen complet, 4 h
-./exam42 start --practice --level 2
-./exam42 list               # cette liste, en terminal
-./exam42 show first_word    # sujet complet
+./exam42 start --rank 2
+./exam42 list --rank 2
+./exam42 show <nom> --rank 2
 ```
+
+[← Tous les ranks](RANKS.md)
 
 > Ressource non officielle, sans affiliation avec 42.

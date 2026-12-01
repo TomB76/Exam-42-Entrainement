@@ -1,10 +1,17 @@
 # flood_fill
 
+- **Rank** : 02
 - **Niveau** : 4
 - **Difficulté** : hard
+- **Langage** : C
 - **Fichier attendu** : `flood_fill.c`
-- **Fonctions autorisées** : `-`
-- **Prototype** : `void flood_fill(char **tab, t_point size, t_point begin);`
+- **Contraintes** : Fonctions autorisées : -
+
+## Prototype
+
+```c
+void flood_fill(char **tab, t_point size, t_point begin);
+```
 
 ## Sujet (français)
 

@@ -1,10 +1,17 @@
 # ft_atoi_base
 
+- **Rank** : 02
 - **Niveau** : 3
 - **Difficulté** : medium
+- **Langage** : C
 - **Fichier attendu** : `ft_atoi_base.c`
-- **Fonctions autorisées** : `None`
-- **Prototype** : `int ft_atoi_base(const char *str, int str_base);`
+- **Contraintes** : Fonctions autorisées : None
+
+## Prototype
+
+```c
+int ft_atoi_base(const char *str, int str_base);
+```
 
 ## Sujet (français)
 

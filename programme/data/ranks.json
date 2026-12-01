@@ -1,0 +1,38 @@
+{
+  "2": {
+    "title": "Rank 02 — C",
+    "short": "Rank 02",
+    "language": "c",
+    "levels": 4,
+    "data": "rank02.json",
+    "tests": "specs.json"
+  },
+  "3": {
+    "title": "Rank 03 — Python",
+    "short": "Rank 03",
+    "language": "python",
+    "levels": 6,
+    "data": "rank03.json"
+  },
+  "4": {
+    "title": "Rank 04 — Python",
+    "short": "Rank 04",
+    "language": "python",
+    "levels": 4,
+    "data": "rank04.json"
+  },
+  "5": {
+    "title": "Rank 05 — Python",
+    "short": "Rank 05",
+    "language": "python",
+    "levels": 3,
+    "data": "rank05.json"
+  },
+  "6": {
+    "title": "Rank 06 — Python",
+    "short": "Rank 06",
+    "language": "python",
+    "levels": 2,
+    "data": "rank06.json"
+  }
+}

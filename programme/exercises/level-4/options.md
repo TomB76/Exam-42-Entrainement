@@ -1,10 +1,17 @@
 # options
 
+- **Rank** : 02
 - **Niveau** : 4
 - **Difficulté** : hard
+- **Langage** : C
 - **Fichier attendu** : `options.c`
-- **Fonctions autorisées** : `write`
-- **Prototype** : `int main(int argc, char **argv);`
+- **Contraintes** : Fonctions autorisées : write
+
+## Prototype
+
+```c
+int main(int argc, char **argv);
+```
 
 ## Sujet (français)
 

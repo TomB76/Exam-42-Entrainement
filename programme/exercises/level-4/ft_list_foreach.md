@@ -1,10 +1,17 @@
 # ft_list_foreach
 
+- **Rank** : 02
 - **Niveau** : 4
 - **Difficulté** : hard
+- **Langage** : C
 - **Fichier attendu** : `ft_list_foreach.c`
-- **Fonctions autorisées** : `aucune`
-- **Prototype** : `void ft_list_foreach(t_list *begin_list, void (*f)(void *));`
+- **Contraintes** : Fonctions autorisées : aucune
+
+## Prototype
+
+```c
+void ft_list_foreach(t_list *begin_list, void (*f)(void *));
+```
 
 ## Sujet (français)
 

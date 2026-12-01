@@ -1,10 +1,17 @@
 # ft_strpbrk
 
+- **Rank** : 02
 - **Niveau** : 2
 - **Difficulté** : medium
+- **Langage** : C
 - **Fichier attendu** : `ft_strpbrk.c`
-- **Fonctions autorisées** : `None`
-- **Prototype** : `char *ft_strpbrk(const char *s1, const char *s2);`
+- **Contraintes** : Fonctions autorisées : None
+
+## Prototype
+
+```c
+char *ft_strpbrk(const char *s1, const char *s2);
+```
 
 ## Sujet (français)
 

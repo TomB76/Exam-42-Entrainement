@@ -1,10 +1,17 @@
 # sort_int_tab
 
+- **Rank** : 02
 - **Niveau** : 4
 - **Difficulté** : hard
+- **Langage** : C
 - **Fichier attendu** : `sort_int_tab.c`
-- **Fonctions autorisées** : `aucune`
-- **Prototype** : `void sort_int_tab(int *tab, unsigned int size);`
+- **Contraintes** : Fonctions autorisées : aucune
+
+## Prototype
+
+```c
+void sort_int_tab(int *tab, unsigned int size);
+```
 
 ## Sujet (français)
 

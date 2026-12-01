@@ -1,10 +1,17 @@
 # ft_putstr
 
+- **Rank** : 02
 - **Niveau** : 1
 - **Difficulté** : easy
+- **Langage** : C
 - **Fichier attendu** : `ft_putstr.c`
-- **Fonctions autorisées** : `write`
-- **Prototype** : `void ft_putstr(char *str);`
+- **Contraintes** : Fonctions autorisées : write
+
+## Prototype
+
+```c
+void ft_putstr(char *str);
+```
 
 ## Sujet (français)
 

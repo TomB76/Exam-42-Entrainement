@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-exam42 — Simulateur de l'examen Rank 02 de 42 (C).
+exam42 — Simulateur des examens Rank 02 à 06 du nouveau tronc commun.
 
 Le programme reproduit le déroulé de l'exam shell :
   - 4 niveaux, un exercice aléatoire par niveau ;
@@ -8,8 +8,8 @@ Le programme reproduit le déroulé de l'exam shell :
   - une commande `grademe` qui compile et teste le rendu ;
   - passage au niveau suivant uniquement si les tests passent.
 
-Les sujets et exemples proviennent de https://rank02.42exam.net/.
-Les tests sont locaux et cachés dans tests/.
+Les sujets et exemples proviennent de 42exam.net (rank02 à rank06).
+Les tests et solutions de référence sont locaux (tests/).
 """
 
 from __future__ import annotations
@@ -48,9 +48,8 @@ RENDU_ROOT = SESSION_DIR / "rendu"
 BUILD_DIR = SESSION_DIR / ".exam" / "build"
 ARCHIVE_DIR = ROOT_DIR / "archive"
 
-VERSION = "1.2.0"
+VERSION = "2.0.0"
 DEFAULT_TIME = 240  # minutes
-MAX_LEVEL = 4
 
 CC = os.environ.get("CC") or shutil.which("gcc") or shutil.which("cc") or "cc"
 USE_WERROR = os.environ.get("EXAM42_NO_WERROR", "0") != "1"
@@ -110,23 +109,54 @@ def load_specs() -> dict:
     return specs
 
 
-SUBJECTS = load_subjects()
-SUBJECT_BY_NAME = {s["name"]: s for s in SUBJECTS}
+RANKS = {
+    int(key): value
+    for key, value in load_json(BASE / "data" / "ranks.json").items()
+}
+RANK_SUBJECTS = {}
+RANK_BY_NAME = {}
+RANK_LEVELS = {}
+for rank_id, rank_meta in RANKS.items():
+    rank_subjects = load_json(BASE / "data" / rank_meta["data"])
+    rank_subjects.sort(key=lambda item: item["id"])
+    RANK_SUBJECTS[rank_id] = rank_subjects
+    RANK_BY_NAME[rank_id] = {item["name"]: item for item in rank_subjects}
+    RANK_LEVELS[rank_id] = max(int(item["level"]) for item in rank_subjects)
+
+SUBJECTS = RANK_SUBJECTS[2]
+SUBJECT_BY_NAME = RANK_BY_NAME[2]
 SPECS = load_specs()
 SIGNATURE_OVERRIDES = load_json(BASE / "data" / "signatures.json")
 TRANSLATIONS_FR = load_json(BASE / "data" / "translations_fr.json")
+PY_RUNNER = TESTS_DIR / "python" / "runner.py"
 SUBJECT_LANG = "fr"
 
 
-def subjects_for_level(level: int) -> list[dict]:
-    return [s for s in SUBJECTS if int(s["level"]) == level]
-
-
-def get_subject(name: str) -> dict:
+def rank_meta(rank: int) -> dict:
     try:
-        return SUBJECT_BY_NAME[name]
+        return RANKS[rank]
     except KeyError:
-        raise ExamError(f"Exercice inconnu : {name}")
+        raise ExamError(f"Rank inconnu : {rank}. Choisis parmi : "
+                        + ", ".join(str(r) for r in sorted(RANKS)))
+
+
+def rank_title(rank: int) -> str:
+    return rank_meta(rank)["title"]
+
+
+def subjects_for_rank(rank: int) -> list[dict]:
+    return RANK_SUBJECTS[rank]
+
+
+def subjects_for_level(level: int, rank: int = 2) -> list[dict]:
+    return [s for s in RANK_SUBJECTS[rank] if int(s["level"]) == level]
+
+
+def get_subject(name: str, rank: int = 2) -> dict:
+    try:
+        return RANK_BY_NAME[rank][name]
+    except KeyError:
+        raise ExamError(f"Exercice inconnu dans le rank {rank} : {name}")
 
 
 def get_spec(name: str) -> dict:
@@ -149,14 +179,28 @@ def allowed_functions(subject: dict) -> str:
     return value if value else "(aucune)"
 
 
-def clean_subject(subject: dict, lang: str | None = None) -> str:
+def constraints_text(subject: dict, rank: int = 2) -> str:
+    if rank == 2:
+        return f"Fonctions autorisées : {allowed_functions(subject)}"
+    parts = []
+    forbidden = subject.get("forbidden") or []
+    if forbidden:
+        parts.append("Fonctions interdites : " + ", ".join(str(x) for x in forbidden))
+    if subject.get("unverified"):
+        parts.append("Sujet non vérifié par la communauté")
+    return "  ·  ".join(parts) if parts else "Pas de contrainte particulière"
+
+
+def clean_subject(subject: dict, lang: str | None = None,
+                  rank: int = 2) -> str:
     lang = lang or SUBJECT_LANG
-    if lang == "fr":
+    if rank == 2 and lang == "fr":
         text = TRANSLATIONS_FR.get(subject["name"], "").strip()
         if not text:
             text = subject["description"]["en"].strip()
     else:
-        text = subject["description"]["en"].strip()
+        text = (subject["description"].get(lang)
+                or subject["description"]["en"]).strip()
     # Certains sujets du site sont encapsulés dans un bloc Markdown.
     text = re.sub(r"^##\s*Subject\s*\n+", "", text, flags=re.IGNORECASE)
     text = re.sub(r"^```[a-zA-Z0-9_+-]*\s*\n", "", text)
@@ -170,20 +214,26 @@ def clean_subject(subject: dict, lang: str | None = None) -> str:
     return text
 
 
-def subject_text(subject: dict, lang: str | None = None) -> str:
-    return clean_subject(subject, lang)
+def subject_text(subject: dict, lang: str | None = None,
+                 rank: int = 2) -> str:
+    return clean_subject(subject, lang, rank)
 
 
 def format_signature(subject: dict) -> str:
     sig = SIGNATURE_OVERRIDES.get(
         subject["name"], subject.get("signature", "")
     )
-    sig = " ".join(sig.split())
-    return sig if sig else "(voir le sujet)"
+    if not sig:
+        return "(voir le sujet)"
+    if "\n" in sig:
+        return "\n".join(line.rstrip() for line in sig.strip().splitlines())
+    return " ".join(sig.split())
 
 
-def expected_files(subject: dict) -> str:
+def expected_files(subject: dict, rank: int = 2) -> str:
     """Nom de fichier propre, y compris pour les sujets de type *.c."""
+    if rank != 2:
+        return subject.get("file", "")
     spec = SPECS.get(subject["name"])
     if spec and spec.get("files"):
         return ", ".join(spec["files"])
@@ -284,10 +334,16 @@ def archive_session() -> Path:
     return dest
 
 
-def pick_exercise(level: int, seed: int, salt: int, exclude: str | None = None) -> str:
-    pool = [s["name"] for s in subjects_for_level(level)]
+def pick_exercise(
+    rank: int,
+    level: int,
+    seed: int,
+    salt: int,
+    exclude: str | None = None,
+) -> str:
+    pool = [s["name"] for s in subjects_for_level(level, rank)]
     if not pool:
-        raise ExamError(f"Aucun exercice au niveau {level}.")
+        raise ExamError(f"Aucun exercice au niveau {level} du rank {rank}.")
     rng = random.Random(f"{seed}:{level}:{salt}")
     name = rng.choice(pool)
     if exclude and len(pool) > 1 and name == exclude:
@@ -299,24 +355,35 @@ def c_template(subject: dict) -> str:
     return (
         "/*\n"
         f"** EXAM RANK 02 — {subject['name']} — niveau {subject['level']}\n"
-        f"** Fichier attendu : {expected_files(subject)}\n"
+        f"** Fichier attendu : {expected_files(subject, 2)}\n"
         f"** Fonctions autorisées : {allowed_functions(subject)}\n"
         "** Sujet complet : session/subject.txt\n"
         "*/\n"
     )
 
 
+def python_template(subject: dict, rank: int) -> str:
+    constraints = constraints_text(subject, rank)
+    return (
+        f"# RANK {rank:02d} — {subject['name']} — niveau {subject['level']}\n"
+        f"# Fichier attendu : {subject['file']}\n"
+        f"# {constraints}\n"
+        "# Sujet complet : session/subject.txt\n"
+    )
+
+
 def materialize(state: dict, reset_rendu: bool = False) -> None:
-    subject = get_subject(state["current"])
-    spec = get_spec(state["current"])
+    rank = int(state.get("rank", 2))
+    subject = get_subject(state["current"], rank)
+    spec = SPECS.get(subject["name"]) if rank == 2 else None
     work = work_dir(state)
 
     if reset_rendu and work.exists():
         shutil.rmtree(work)
     work.mkdir(parents=True, exist_ok=True)
 
-    fr_content = subject_text(subject, "fr") + "\n"
-    en_content = subject_text(subject, "en") + "\n"
+    fr_content = subject_text(subject, "fr", rank) + "\n"
+    en_content = subject_text(subject, "en", rank) + "\n"
     selected = en_content if SUBJECT_LANG == "en" else fr_content
     (SESSION_DIR / "subject.txt").write_text(selected, encoding="utf-8")
     (SESSION_DIR / "subject.fr.txt").write_text(fr_content, encoding="utf-8")
@@ -326,38 +393,43 @@ def materialize(state: dict, reset_rendu: bool = False) -> None:
     (work / "subject.en.txt").write_text(en_content, encoding="utf-8")
 
     # Fichiers attendus, dans le dossier de l'exercice.
-    for filename in spec.get("files", []):
-        path = work / filename
-        if path.exists():
-            continue
-        if filename.endswith(".c"):
-            path.write_text(c_template(subject), encoding="utf-8")
-        else:
-            src = HEADERS_DIR / filename
-            if src.exists():
-                shutil.copyfile(src, path)
+    if rank == 2:
+        files = spec.get("files", [])
+        for filename in files:
+            path = work / filename
+            if path.exists():
+                continue
+            if filename.endswith(".c"):
+                path.write_text(c_template(subject), encoding="utf-8")
             else:
-                path.write_text("", encoding="utf-8")
-
-    # Headers fournis par le sujet (ft_list.h, list.h, flood_fill.h...).
-    for header in spec.get("headers", []):
-        src = HEADERS_DIR / header
-        dst = work / header
-        if src.exists() and not dst.exists():
-            shutil.copyfile(src, dst)
+                src = HEADERS_DIR / filename
+                if src.exists():
+                    shutil.copyfile(src, path)
+                else:
+                    path.write_text("", encoding="utf-8")
+        # Headers fournis par le sujet (ft_list.h, list.h, flood_fill.h...).
+        for header in spec.get("headers", []):
+            src = HEADERS_DIR / header
+            dst = work / header
+            if src.exists() and not dst.exists():
+                shutil.copyfile(src, dst)
+    else:
+        path = work / subject["file"]
+        if not path.exists():
+            path.write_text(python_template(subject, rank), encoding="utf-8")
 
     readme = SESSION_DIR / "LISEZMOI.txt"
     readme.write_text(
-        "SESSION EXAM RANK 02\n"
+        f"SESSION EXAM {rank_title(rank).upper()}\n"
         "====================\n\n"
         "Chaque exercice a son propre dossier :\n"
-        "  session/rendu/<exercice>/<fichier>.c\n"
+        "  session/rendu/<exercice>/<fichier>\n"
         "Les dossiers des exercices précédents sont conservés.\n\n"
         "Commandes :\n"
         "  ./exam42 subject        afficher le sujet courant\n"
-        "  ./exam42 grademe        compiler et tester le rendu\n"
+        "  ./exam42 grademe        tester le rendu\n"
         "  ./exam42 status         état de la session et chrono\n"
-        "  ./exam42 list           tous les exercices par niveau\n"
+        "  ./exam42 list --rank " + str(rank) + "   exercices de ce rank\n"
         "  ./exam42 show <nom>     sujet d'un exercice précis\n"
         "  ./exam42 new            (entraînement) autre exercice\n"
         "  ./exam42 abort          abandonner l'examen\n\n"
@@ -369,12 +441,14 @@ def materialize(state: dict, reset_rendu: bool = False) -> None:
 
 def create_session(
     mode: str,
+    rank: int,
     level: int,
     exercise: str | None,
     duration: int,
     seed: int,
     force: bool,
 ) -> dict:
+    rank_meta(rank)
     if SESSION_DIR.exists():
         non_empty = (
             STATE_FILE.exists()
@@ -396,11 +470,11 @@ def create_session(
     RENDU_ROOT.mkdir(parents=True)
 
     if exercise:
-        subject = get_subject(exercise)
+        subject = get_subject(exercise, rank)
         level = int(subject["level"])
         name = exercise
     else:
-        name = pick_exercise(level, seed, 0)
+        name = pick_exercise(rank, level, seed, 0)
 
     started = time.time()
     state = {
@@ -411,7 +485,9 @@ def create_session(
         "deadline": started + duration * 60 if mode == "exam" else None,
         "duration_min": duration if mode == "exam" else None,
         "seed": seed,
-        "levels_total": MAX_LEVEL,
+        "rank": rank,
+        "language": rank_meta(rank)["language"],
+        "levels_total": RANK_LEVELS[rank],
         "current_level": level,
         "current": name,
         "completed": [],
@@ -445,18 +521,22 @@ def display_current() -> str:
     state = read_state()
     if not state:
         return "aucune"
-    return f"{state['current']} (niveau {state['current_level']}/{MAX_LEVEL})"
+    rank = int(state.get("rank", 2))
+    return (f"{state['current']} (rank {rank:02d}, "
+            f"niveau {state['current_level']}/{state.get('levels_total', RANK_LEVELS[rank])})")
 
 
 def print_banner() -> None:
     print()
-    print(col("  42 EXAM  ·  RANK 02  ·  C", BOLD + CYAN))
-    print(col("  Simulateur d'examen — sujets de rank02.42exam.net", DIM))
+    print(col("  42 EXAM  ·  NOUVEAU TRONC COMMUN", BOLD + CYAN))
+    print(col("  Simulateur multi-rank — sujets de 42exam.net", DIM))
     print()
 
 
 def print_status(state: dict) -> None:
-    subject = get_subject(state["current"])
+    rank = int(state.get("rank", 2))
+    subject = get_subject(state["current"], rank)
+    levels_total = int(state.get("levels_total", RANK_LEVELS[rank]))
     rem = remaining_seconds(state)
     if state.get("passed"):
         etat = col("RÉUSSI", GREEN + BOLD)
@@ -476,17 +556,21 @@ def print_status(state: dict) -> None:
         temps = "illimité"
 
     validated = state.get("completed", [])
-    val_txt = f"{len(validated)}/{MAX_LEVEL}"
+    val_txt = f"{len(validated)}/{levels_total}"
     if validated:
         val_txt += " — " + ", ".join(c["name"] for c in validated)
 
+    language = "Python 3" if rank_meta(rank)["language"] == "python" else "C"
     print(col("┌─ SESSION ─────────────────────────────────────────────", BOLD))
+    print(f"│ Rank          : {rank_title(rank)}")
+    print(f"│ Langage       : {language}")
     print(f"│ Mode          : {mode}")
     print(f"│ État          : {etat}")
-    print(f"│ Niveau        : {state['current_level']}/{MAX_LEVEL}")
+    print(f"│ Niveau        : {state['current_level']}/{levels_total}")
     print(f"│ Exercice      : {col(subject['name'], BOLD + CYAN)}  "
           f"[{subject['difficulty']}]")
-    print(f"│ Fichier       : session/rendu/{subject['name']}/{expected_files(subject)}")
+    print(f"│ Fichier       : session/rendu/{subject['name']}/"
+          f"{expected_files(subject, rank)}")
     print(f"│ Temps restant : {col(temps, BOLD)}")
     print(f"│ Validés       : {val_txt}")
     print(f"│ Tentatives    : {state.get('attempts', {}).get(subject['name'], 0)}")
@@ -495,7 +579,7 @@ def print_status(state: dict) -> None:
 
 
 def print_subject(subject: dict, raw: bool = False,
-                  lang: str | None = None) -> None:
+                  lang: str | None = None, rank: int = 2) -> None:
     lang = lang or SUBJECT_LANG
     if raw:
         filename = "subject.en.txt" if lang == "en" else "subject.fr.txt"
@@ -505,38 +589,64 @@ def print_subject(subject: dict, raw: bool = False,
         if path.exists() and path.read_text(encoding="utf-8").strip():
             print(path.read_text(encoding="utf-8"))
             return
-    print(col(f"═══ {subject['name']}  ·  niveau {subject['level']}  ·  "
-              f"{subject['difficulty']} ═══", BOLD + CYAN))
-    print(col(f"Fichier attendu : {expected_files(subject)}", DIM))
-    print(col(f"Fonctions autorisées : {allowed_functions(subject)}", DIM))
+    print(col(f"═══ {subject['name']}  ·  {rank_title(rank)}  ·  "
+              f"niveau {subject['level']}  ·  {subject['difficulty']} ═══",
+              BOLD + CYAN))
+    print(col(f"Fichier attendu : {expected_files(subject, rank)}", DIM))
+    print(col(constraints_text(subject, rank), DIM))
+    if rank != 2:
+        print(col("Prototype :", DIM))
+        for line in format_signature(subject).splitlines():
+            print(col("  " + line, DIM))
     print()
-    print(subject_text(subject, lang))
+    print(subject_text(subject, lang, rank))
     print()
-    if lang == "fr" and subject["name"] in TRANSLATIONS_FR:
-        print(col("Traduction française — original anglais : ajoute --en", DIM))
+    if lang == "fr":
+        print(col("Version française — original anglais : ajoute --en", DIM))
         print()
 
 
-def print_list(level: int | None = None) -> None:
+def print_ranks() -> None:
     print()
-    print(col(f"RANK 02 — {len(SUBJECTS)} exercices C", BOLD + CYAN))
+    print(col("RANKS DISPONIBLES — nouveau tronc commun", BOLD + CYAN))
     print()
-    levels = [level] if level else [1, 2, 3, 4]
+    for rank in sorted(RANKS):
+        meta = RANKS[rank]
+        count = len(RANK_SUBJECTS[rank])
+        language = "Python 3" if meta["language"] == "python" else "C"
+        print(
+            f"  {rank:02d}  {meta['title']:<20} {count:>2} exercices   "
+            f"{RANK_LEVELS[rank]} niveaux   {language}"
+        )
+    print()
+    print(col("Exemple : ./exam42 start --rank 3", DIM))
+    print()
+
+
+def print_list(level: int | None = None, rank: int = 2) -> None:
+    meta = rank_meta(rank)
+    language = "Python 3" if meta["language"] == "python" else "C"
+    print()
+    print(col(f"RANK {rank:02d} — {len(RANK_SUBJECTS[rank])} exercices {language}",
+              BOLD + CYAN))
+    print()
+    levels = [level] if level else list(range(1, RANK_LEVELS[rank] + 1))
     state = read_state()
-    current = state.get("current") if state else None
+    current = state.get("current") if state and int(state.get("rank", 2)) == rank else None
     for lvl in levels:
-        items = subjects_for_level(lvl)
+        items = subjects_for_level(lvl, rank)
         if not items:
             continue
-        print(col(f"NIVEAU {lvl} — {len(items)} exercices", BOLD + LEVEL_COLORS[lvl]))
+        print(col(f"NIVEAU {lvl} — {len(items)} exercices", BOLD + LEVEL_COLORS.get(lvl, "")))
         for s in items:
             name = s["name"]
             marker = col("  ← courant", YELLOW) if current == name else ""
-            sig = format_signature(s)
+            sig = format_signature(s).splitlines()[0]
             if len(sig) > 46:
                 sig = sig[:43] + "..."
             print(
-                f"  [{s['id']:02d}] {name:<24} {expected_files(s):<22} {s['difficulty']:<7} {sig}{marker}"
+                f"  [{s['id']:02d}] {name:<26} {expected_files(s, rank):<26} "
+                f"{s['difficulty']:<7} {sig}{marker}"
             )
         print()
 
@@ -545,28 +655,31 @@ def print_help() -> None:
     print(
         f"""Commandes :
 
+  ./exam42 ranks                 lister les ranks disponibles (02 à 06)
   ./exam42 start [options]       démarrer un examen chronométré
+      --rank <2-6>               rank à lancer (menu interactif sinon)
       --time <minutes>           durée (défaut : {DEFAULT_TIME} min)
       --seed <nombre>            exercices reproductibles
       --force                    archiver la session existante
       --no-shell                 ne pas entrer dans le shell interactif
 
-  ./exam42 start --practice [--level N] [--exercise nom]
+  ./exam42 start --rank 3 --practice [--level N] [--exercise nom]
                                  mode entraînement, sans chrono
 
-  ./exam42 grademe               compiler et tester l'exercice courant
-  ./exam42 status                état, niveau, temps restant
+  ./exam42 grademe               tester l'exercice courant
+  ./exam42 status                état, rank, niveau, temps restant
   ./exam42 subject               afficher le sujet courant
-  ./exam42 list [niveau]         tous les exercices, par niveau
-  ./exam42 show <nom>            sujet complet d'un exercice
+  ./exam42 list [niveau] --rank N   exercices d'un rank, par niveau
+  ./exam42 show <nom> [--rank N]    sujet complet d'un exercice
   ./exam42 new [niveau]          (entraînement) tirer un autre exercice
   ./exam42 abort --force         abandonner la session
   ./exam42 reset --force         archiver la session dans archive/
 
   ./exam42                       shell interactif si une session existe
 
-Déroulé : 4 niveaux, 1 exercice par niveau, 4 h par défaut.
-Un niveau n'est validé que si TOUS les tests passent.
+Déroulé : un exercice par niveau, nombre de niveaux variable selon le rank
+(02 : 4, 03 : 6, 04 : 4, 05 : 3, 06 : 2). Un niveau n'est validé que si
+TOUS les tests passent.
 
 Langue : sujets en français par défaut ; `--en` pour l'original anglais,
 `--fr` pour revenir au français.
@@ -576,10 +689,12 @@ Langue : sujets en français par défaut ; `--en` pour l'original anglais,
 
 def print_passed(state: dict) -> None:
     used = int(time.time() - state["started_at"])
+    rank = int(state.get("rank", 2))
+    total = int(state.get("levels_total", RANK_LEVELS[rank]))
     width = 54
     lines = [
-        "EXAM RANK 02 — RÉUSSI !",
-        f"4/4 niveaux validés en {fmt_duration(used)}",
+        f"EXAM {rank_title(rank).upper()} — RÉUSSI !",
+        f"{total}/{total} niveaux validés en {fmt_duration(used)}",
     ]
     print()
     print(col("╔" + "═" * width + "╗", GREEN + BOLD))
@@ -593,9 +708,11 @@ def print_passed(state: dict) -> None:
 
 
 def print_timeout(state: dict) -> None:
+    rank = int(state.get("rank", 2))
+    total = int(state.get("levels_total", RANK_LEVELS[rank]))
     print()
     print(col("Temps écoulé — examen terminé.", RED + BOLD))
-    print(f"Niveaux validés : {len(state.get('completed', []))}/{MAX_LEVEL}")
+    print(f"Niveaux validés : {len(state.get('completed', []))}/{total}")
     print("La session reste consultable avec ./exam42 status.")
     print("Nouvelle tentative : ./exam42 start --force")
     print()
@@ -833,7 +950,9 @@ def record_result(state: dict, passed: bool) -> None:
 
 
 def award_pass(state: dict) -> None:
-    subject = get_subject(state["current"])
+    rank = int(state.get("rank", 2))
+    total = int(state.get("levels_total", RANK_LEVELS[rank]))
+    subject = get_subject(state["current"], rank)
     level = state["current_level"]
     # Le dossier de l'exercice reste en place ; on y ajoute juste un marqueur.
     marker = work_dir(state) / ".validated"
@@ -851,7 +970,7 @@ def award_pass(state: dict) -> None:
     state["practice_passed"] = True
 
     if state.get("mode") == "exam":
-        if level >= state.get("levels_total", MAX_LEVEL):
+        if level >= total:
             state["passed"] = True
             state["ended_at"] = now_iso()
             state["end_reason"] = "passed"
@@ -864,7 +983,7 @@ def award_pass(state: dict) -> None:
         next_level = level + 1
         state["pick_count"] = state.get("pick_count", 0) + 1
         next_name = pick_exercise(
-            next_level, state["seed"], state["pick_count"], exclude=None
+            rank, next_level, state["seed"], state["pick_count"], exclude=None
         )
         state["current_level"] = next_level
         state["current"] = next_name
@@ -872,11 +991,11 @@ def award_pass(state: dict) -> None:
         write_state(state)
         materialize(state)
         print()
-        print(col(f"✅ {subject['name']} validé — niveau {level}/{MAX_LEVEL}.", GREEN + BOLD))
+        print(col(f"✅ {subject['name']} validé — niveau {level}/{total}.", GREEN + BOLD))
         print(f"Nouvel exercice : {col(next_name, BOLD + CYAN)} "
-              f"(niveau {next_level}/{MAX_LEVEL})")
+              f"(niveau {next_level}/{total})")
         print(f"Fichier à rendre : session/rendu/{next_name}/"
-              f"{expected_files(get_subject(next_name))}")
+              f"{expected_files(get_subject(next_name, rank), rank)}")
         print("Tape `subject` pour afficher le sujet, puis `grademe` pour tester.")
         print()
         return
@@ -888,10 +1007,124 @@ def award_pass(state: dict) -> None:
     print()
 
 
+def grade_python(state: dict, rank: int, subject: dict, name: str,
+                 levels_total: int) -> bool:
+    work = work_dir(state)
+    source = work / subject["file"]
+    if not source.exists():
+        print(col(f"Fichier manquant : {source.relative_to(ROOT_DIR)}", RED + BOLD))
+        record_result(state, False)
+        return False
+
+    if BUILD_DIR.exists():
+        shutil.rmtree(BUILD_DIR)
+    BUILD_DIR.mkdir(parents=True, exist_ok=True)
+    examples_path = BUILD_DIR / "examples.json"
+    examples_path.write_text(
+        json.dumps(subject.get("examples", []), ensure_ascii=False, indent=2),
+        encoding="utf-8",
+    )
+
+    print("Chargement du module .......", end=" ", flush=True)
+    try:
+        proc = subprocess.run(
+            [sys.executable, str(PY_RUNNER), str(source), str(examples_path)],
+            capture_output=True,
+            text=True,
+            timeout=20,
+        )
+    except subprocess.TimeoutExpired:
+        print(col("ÉCHEC", RED + BOLD))
+        print("  Le module met plus de 20 secondes à s'exécuter.")
+        record_result(state, False)
+        return False
+
+    try:
+        result = json.loads(proc.stdout)
+    except json.JSONDecodeError:
+        print(col("ÉCHEC", RED + BOLD))
+        print("  Sortie du harnais illisible.")
+        if proc.stdout:
+            print(proc.stdout[:2000])
+        if proc.stderr:
+            print(proc.stderr[:2000])
+        record_result(state, False)
+        return False
+
+    if result.get("import_error"):
+        print(col("ÉCHEC", RED + BOLD))
+        print("  Le fichier ne peut pas être importé :")
+        for line in result["import_error"].splitlines()[:30]:
+            print("  " + line)
+        record_result(state, False)
+        return False
+
+    print(col("OK", GREEN))
+    cases = result.get("cases", [])
+    total = len(cases)
+    failures = []
+    for case in cases:
+        ok_case = bool(case.get("ok"))
+        label = "OK" if ok_case else "FAIL"
+        style = GREEN if ok_case else RED + BOLD
+        source_line = " ".join(str(case.get("input", "")).split())
+        if len(source_line) > 100:
+            source_line = source_line[:97] + "..."
+        print(
+            f"  test {case.get('index', 0):02d}/{total:02d}  "
+            f"{col(label, style):<16}  {source_line}"
+        )
+        if not ok_case:
+            failures.append(case)
+
+    if not failures:
+        if state.get("mode") == "exam":
+            if state.get("deadline") and time.time() >= state["deadline"]:
+                state["failed"] = True
+                state["ended_at"] = now_iso()
+                state["end_reason"] = "timeout"
+                write_state(state)
+                print_timeout(state)
+                return False
+        record_result(state, True)
+        award_pass(state)
+        return True
+
+    print()
+    print(col(f"❌ Échec : {len(failures)} test(s) sur {total} non valide(s).",
+              RED + BOLD))
+    for case in failures[:3]:
+        print()
+        print(col(f"── test {case.get('index', 0):02d} ─────────────────────────────",
+                  BOLD))
+        print(case.get("input", ""))
+        if case.get("error"):
+            print(col("  Erreur :", BOLD))
+            for line in str(case["error"]).splitlines()[:15]:
+                print("  " + line)
+        else:
+            print(col("  Attendu :", BOLD))
+            print("  " + str(case.get("expected", "")))
+            print(col("  Obtenu  :", BOLD))
+            print("  " + str(case.get("got", "")))
+        if case.get("stdout"):
+            print(col("  Sortie du programme :", DIM))
+            for line in str(case["stdout"]).splitlines()[:8]:
+                print("  " + line)
+    if len(failures) > 3:
+        print(col(f"\n[... {len(failures) - 3} autre(s) test(s) en échec ...]", DIM))
+    print()
+    print(col("Relance `grademe` après correction. Le chrono continue.", YELLOW))
+    print()
+    record_result(state, False)
+    return False
+
+
 def grade_current(state: dict) -> bool:
-    subject = get_subject(state["current"])
-    spec = get_spec(state["current"])
+    rank = int(state.get("rank", 2))
+    subject = get_subject(state["current"], rank)
     name = state["current"]
+    levels_total = int(state.get("levels_total", RANK_LEVELS[rank]))
 
     if state.get("passed"):
         print(col("Examen déjà réussi. Lance une nouvelle session avec --force.", GREEN))
@@ -904,7 +1137,8 @@ def grade_current(state: dict) -> bool:
         return False
 
     print()
-    print(col(f"═══ GRADEME — {name} (niveau {state['current_level']}/{MAX_LEVEL}) ═══",
+    print(col(f"═══ GRADEME — {name} ({rank_title(rank)}, "
+              f"niveau {state['current_level']}/{levels_total}) ═══",
               BOLD + CYAN))
     print()
 
@@ -916,6 +1150,10 @@ def grade_current(state: dict) -> bool:
         print_timeout(state)
         return False
 
+    if rank != 2:
+        return grade_python(state, rank, subject, name, levels_total)
+
+    spec = get_spec(state["current"])
     work = work_dir(state)
 
     # Vérifie la présence des fichiers attendus.
@@ -1047,18 +1285,43 @@ def grade_current(state: dict) -> bool:
 # Commandes
 # ---------------------------------------------------------------------------
 
+def choose_rank(default: int = 2) -> int:
+    if not sys.stdin.isatty():
+        return default
+    print_ranks()
+    while True:
+        answer = input(f"Quel rank lancer ? [{default}] ").strip()
+        if not answer:
+            return default
+        try:
+            value = int(answer)
+        except ValueError:
+            print(col("Entre un numéro de rank.", RED))
+            continue
+        if value in RANKS:
+            return value
+        print(col(f"Rank inconnu. Choisis parmi : {', '.join(map(str, sorted(RANKS)))}", RED))
+
+
 def cmd_start(args: argparse.Namespace) -> int:
     if not args.practice and (args.level is not None or args.exercise):
         raise ExamError("--level et --exercise sont réservés au mode --practice.")
     if args.practice and args.time != DEFAULT_TIME:
         raise ExamError("--time n'a pas de sens en mode --practice.")
 
+    if args.rank is None:
+        rank = choose_rank(2)
+    else:
+        rank = args.rank
+    rank_meta(rank)
+    levels_total = RANK_LEVELS[rank]
+
     if args.practice:
         level = args.level if args.level is not None else 1
-        if level < 1 or level > MAX_LEVEL:
-            raise ExamError(f"Niveau invalide : {level} (1 à {MAX_LEVEL}).")
+        if level < 1 or level > levels_total:
+            raise ExamError(f"Niveau invalide : {level} (1 à {levels_total} pour le rank {rank}).")
         if args.exercise:
-            subject = get_subject(args.exercise)
+            subject = get_subject(args.exercise, rank)
             if args.level is not None and int(subject["level"]) != args.level:
                 raise ExamError(
                     f"{args.exercise} est un exercice de niveau "
@@ -1067,17 +1330,17 @@ def cmd_start(args: argparse.Namespace) -> int:
             level = int(subject["level"])
         seed = args.seed if args.seed is not None else random.SystemRandom().randrange(1, 10**9)
         state = create_session(
-            "practice", level, args.exercise, 0, seed, args.force
+            "practice", rank, level, args.exercise, 0, seed, args.force
         )
     else:
         if args.time < 1:
             raise ExamError("La durée doit être d'au moins 1 minute.")
         seed = args.seed if args.seed is not None else random.SystemRandom().randrange(1, 10**9)
-        state = create_session("exam", 1, None, args.time, seed, args.force)
+        state = create_session("exam", rank, 1, None, args.time, seed, args.force)
 
     print_banner()
     print_status(state)
-    print_subject(get_subject(state["current"]))
+    print_subject(get_subject(state["current"], rank), rank=rank)
     print(col("Tape `grademe` pour tester ton rendu.", DIM))
     print()
 
@@ -1107,26 +1370,57 @@ def cmd_status(args: argparse.Namespace) -> int:
 
 def cmd_subject(args: argparse.Namespace) -> int:
     state = require_session()
-    print_subject(get_subject(state["current"]), raw=args.raw)
+    rank = int(state.get("rank", 2))
+    print_subject(get_subject(state["current"], rank), raw=args.raw, rank=rank)
+    return 0
+
+
+def cmd_ranks(args: argparse.Namespace) -> int:
+    print_ranks()
     return 0
 
 
 def cmd_list(args: argparse.Namespace) -> int:
+    if args.rank is not None:
+        rank = args.rank
+        rank_meta(rank)
+    else:
+        state = read_state()
+        rank = int(state.get("rank", 2)) if state else 2
     level = args.level
-    if level is not None and (level < 1 or level > MAX_LEVEL):
-        raise ExamError(f"Niveau invalide : {level} (1 à {MAX_LEVEL}).")
-    print_list(level)
+    levels_total = RANK_LEVELS[rank]
+    if level is not None and (level < 1 or level > levels_total):
+        raise ExamError(f"Niveau invalide : {level} (1 à {levels_total} pour le rank {rank}).")
+    print_list(level, rank)
     return 0
 
 
 def cmd_show(args: argparse.Namespace) -> int:
     name = args.name
-    if name not in SUBJECT_BY_NAME:
-        close = difflib.get_close_matches(name, SUBJECT_BY_NAME.keys(), n=3, cutoff=0.4)
-        hint = f"\nPeut-être : {', '.join(close)}" if close else ""
-        raise ExamError(f"Exercice inconnu : {name}{hint}")
+    if args.rank is not None:
+        rank = args.rank
+        rank_meta(rank)
+        if name not in RANK_BY_NAME[rank]:
+            close = difflib.get_close_matches(
+                name, RANK_BY_NAME[rank].keys(), n=3, cutoff=0.4
+            )
+            hint = f"\nPeut-être : {', '.join(close)}" if close else ""
+            raise ExamError(f"Exercice inconnu dans le rank {rank} : {name}{hint}")
+    else:
+        matches = [r for r in sorted(RANKS) if name in RANK_BY_NAME[r]]
+        if not matches:
+            all_names = [n for r in RANKS for n in RANK_BY_NAME[r]]
+            close = difflib.get_close_matches(name, all_names, n=3, cutoff=0.4)
+            hint = f"\nPeut-être : {', '.join(close)}" if close else ""
+            raise ExamError(f"Exercice inconnu : {name}{hint}")
+        if len(matches) > 1:
+            raise ExamError(
+                f"{name} existe dans plusieurs ranks ({', '.join(map(str, matches))}). "
+                "Précise avec --rank."
+            )
+        rank = matches[0]
     print()
-    print_subject(get_subject(name))
+    print_subject(get_subject(name, rank), rank=rank)
     return 0
 
 
@@ -1134,12 +1428,14 @@ def cmd_new(args: argparse.Namespace) -> int:
     state = require_session()
     if state.get("mode") != "practice":
         raise ExamError("`new` est réservé au mode entraînement.")
+    rank = int(state.get("rank", 2))
+    levels_total = int(state.get("levels_total", RANK_LEVELS[rank]))
     level = args.level if args.level is not None else state["current_level"]
-    if level < 1 or level > MAX_LEVEL:
-        raise ExamError(f"Niveau invalide : {level} (1 à {MAX_LEVEL}).")
+    if level < 1 or level > levels_total:
+        raise ExamError(f"Niveau invalide : {level} (1 à {levels_total} pour le rank {rank}).")
 
     state["pick_count"] = state.get("pick_count", 0) + 1
-    name = pick_exercise(level, state["seed"], state["pick_count"], state["current"])
+    name = pick_exercise(rank, level, state["seed"], state["pick_count"], state["current"])
     state["current"] = name
     state["current_level"] = level
     state["practice_passed"] = False
@@ -1148,9 +1444,9 @@ def cmd_new(args: argparse.Namespace) -> int:
     print()
     print(col(f"Nouvel exercice : {name} (niveau {level})", BOLD + CYAN))
     print(f"Fichier à rendre : session/rendu/{name}/"
-          f"{expected_files(get_subject(name))}")
+          f"{expected_files(get_subject(name, rank), rank)}")
     print()
-    print_subject(get_subject(name))
+    print_subject(get_subject(name, rank), rank=rank)
     return 0
 
 
@@ -1192,9 +1488,9 @@ def cmd_reset(args: argparse.Namespace) -> int:
 SHELL_HELP = """Commandes du shell :
   subject / sujet      afficher le sujet (français par défaut)
   subject --en         afficher l'original anglais
-  grademe / test       compiler et tester le rendu
+  grademe / test       tester le rendu
   status / etat        état et chrono
-  list [niveau]        exercices par niveau
+  list [niveau]        exercices du rank courant
   show <nom>           sujet d'un exercice
   new [niveau]         (entraînement) autre exercice
   abort                abandonner
@@ -1212,8 +1508,10 @@ def shell() -> int:
         if not state:
             print("Aucune session. Utilise ./exam42 start.")
             return 0
+        rank = int(state.get("rank", 2))
+        levels_total = int(state.get("levels_total", RANK_LEVELS[rank]))
         prompt = (
-            f"exam42 L{state['current_level']}/{MAX_LEVEL} "
+            f"exam42 R{rank:02d} L{state['current_level']}/{levels_total} "
             f"{state['current']} > "
         )
         try:
@@ -1237,13 +1535,14 @@ def shell() -> int:
             elif command in ("subject", "sujet", "s"):
                 lang = "en" if len(parts) > 1 and parts[1] in ("--en", "en") else None
                 print()
-                print_subject(get_subject(state["current"]), lang=lang)
+                print_subject(get_subject(state["current"], rank), lang=lang,
+                              rank=rank)
             elif command in ("grademe", "grade", "test", "submit"):
                 ok = grade_current(state)
                 state = refresh_state(read_state())
                 if ok and state and state.get("mode") == "exam" and not state.get("passed"):
                     print()
-                    print_subject(get_subject(state["current"]))
+                    print_subject(get_subject(state["current"], rank), rank=rank)
             elif command in ("status", "etat", "état", "st"):
                 print()
                 print_status(state)
@@ -1253,27 +1552,27 @@ def shell() -> int:
                     try:
                         level = int(parts[1])
                     except ValueError:
-                        raise ExamError("Usage : list [1-4]")
-                print_list(level)
+                        raise ExamError("Usage : list [niveau]")
+                print_list(level, rank)
             elif command == "show":
                 if len(parts) < 2:
                     raise ExamError("Usage : show <nom_exercice> [--en]")
-                if parts[1] not in SUBJECT_BY_NAME:
+                if parts[1] not in RANK_BY_NAME[rank]:
                     close = difflib.get_close_matches(
-                        parts[1], SUBJECT_BY_NAME.keys(), n=3, cutoff=0.4
+                        parts[1], RANK_BY_NAME[rank].keys(), n=3, cutoff=0.4
                     )
                     hint = f" Peut-être : {', '.join(close)}" if close else ""
                     raise ExamError(f"Exercice inconnu : {parts[1]}.{hint}")
                 lang = "en" if "--en" in parts[2:] else None
                 print()
-                print_subject(get_subject(parts[1]), lang=lang)
+                print_subject(get_subject(parts[1], rank), lang=lang, rank=rank)
             elif command == "new":
                 level = None
                 if len(parts) > 1:
                     try:
                         level = int(parts[1])
                     except ValueError:
-                        raise ExamError("Usage : new [1-4]")
+                        raise ExamError("Usage : new [niveau]")
                 cmd_new(argparse.Namespace(level=level))
             elif command in ("abort", "stop"):
                 cmd_abort(argparse.Namespace(force=False))
@@ -1295,7 +1594,7 @@ def shell() -> int:
 def build_parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(
         prog="exam42",
-        description="Simulateur de l'examen Rank 02 de 42 (C).",
+        description="Simulateur des examens du nouveau tronc commun (ranks 02 à 06).",
     )
     parser.add_argument("--version", action="version", version=f"exam42 {VERSION}")
     parser.add_argument("--fr", action="store_true",
@@ -1317,6 +1616,8 @@ def build_parser() -> argparse.ArgumentParser:
                        help="archiver la session existante")
     start.add_argument("--no-shell", action="store_true",
                        help="ne pas entrer dans le shell interactif")
+    start.add_argument("--rank", type=int, default=None,
+                       help="rank à lancer (2 à 6) ; menu interactif sinon")
     start.add_argument("--practice", action="store_true",
                        help="mode entraînement sans chrono")
     start.add_argument("--level", type=int, default=None,
@@ -1339,12 +1640,19 @@ def build_parser() -> argparse.ArgumentParser:
 
     listing = sub.add_parser("list", help="lister les exercices par niveau")
     listing.add_argument("level", nargs="?", type=int, default=None,
-                         help="niveau 1 à 4")
+                         help="niveau (dépend du rank)")
+    listing.add_argument("--rank", type=int, default=None,
+                         help="rank 2 à 6 (défaut : session courante ou 2)")
     listing.set_defaults(func=cmd_list)
 
     show = sub.add_parser("show", help="afficher un exercice précis")
     show.add_argument("name", help="nom de l'exercice")
+    show.add_argument("--rank", type=int, default=None,
+                      help="rank 2 à 6 (recherche dans tous les ranks sinon)")
     show.set_defaults(func=cmd_show)
+
+    ranks = sub.add_parser("ranks", help="lister les ranks disponibles")
+    ranks.set_defaults(func=cmd_ranks)
 
     new = sub.add_parser("new", help="(entraînement) autre exercice")
     new.add_argument("level", nargs="?", type=int, default=None,
@@ -1402,10 +1710,7 @@ def main(argv: list[str] | None = None) -> int:
             return 0
         print_banner()
         print_help()
-        print("Exercices disponibles :")
-        for level in range(1, MAX_LEVEL + 1):
-            print(f"  niveau {level} : {len(subjects_for_level(level))} exercices")
-        print()
+        print_ranks()
         return 0
 
     try:

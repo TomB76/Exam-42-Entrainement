@@ -1,10 +1,17 @@
 # snake_to_camel
 
+- **Rank** : 02
 - **Niveau** : 2
 - **Difficulté** : medium
+- **Langage** : C
 - **Fichier attendu** : `snake_to_camel.c`
-- **Fonctions autorisées** : `malloc, free, realloc, write`
-- **Prototype** : `int main(int argc, char **argv);`
+- **Contraintes** : Fonctions autorisées : malloc, free, realloc, write
+
+## Prototype
+
+```c
+int main(int argc, char **argv);
+```
 
 ## Sujet (français)
 

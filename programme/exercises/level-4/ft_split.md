@@ -1,10 +1,17 @@
 # ft_split
 
+- **Rank** : 02
 - **Niveau** : 4
 - **Difficulté** : hard
+- **Langage** : C
 - **Fichier attendu** : `ft_split.c`
-- **Fonctions autorisées** : `malloc`
-- **Prototype** : `char **ft_split(char *str);`
+- **Contraintes** : Fonctions autorisées : malloc
+
+## Prototype
+
+```c
+char **ft_split(char *str);
+```
 
 ## Sujet (français)
 

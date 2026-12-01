@@ -1,47 +1,62 @@
 # Tests internes du simulateur
 
-> **Spoiler** : `refs/` contient des solutions complètes. Ne l'ouvre pas si
-> tu veux t'entraîner dans les conditions de l'examen.
+> **Spoiler** : `refs/` et `python_refs/` contiennent des solutions
+> complètes. Ne les ouvre pas si tu veux t'entraîner dans les conditions de
+> l'examen.
 
 ## Organisation
 
 | Dossier | Rôle |
 |---------|------|
-| `specs.json` | pour chaque exercice : type (`program` / `function`), fichiers attendus, cas d'argument ou harnais |
-| `refs/` | solutions de référence, compilées à la volée par `grademe` |
-| `harness/` | `main` de test pour les exercices de fonctions |
-| `headers/` | headers fournis dans `session/rendu/<exercice>/` (`ft_list.h`, `list.h`, `flood_fill.h`) |
+| `specs.json` | tests C du Rank 02 : type, fichiers, cas d'argument ou harnais |
+| `refs/` | solutions C de référence |
+| `harness/` | `main` de test pour les fonctions C |
+| `headers/` | headers C fournis dans `session/rendu/<exercice>/` |
+| `python/runner.py` | harnais qui exécute les exemples d'un sujet Python |
+| `python_refs/rank03...rank06/` | solutions Python de référence |
 
-## Comment `grademe` teste un exercice
+## Rank 02 (C)
 
-### Exercice de type programme
+### Programme
 
 1. Compile `session/rendu/<exercice>/<fichier>.c` ;
 2. compile `refs/<fichier>.c` ;
 3. exécute les deux binaires avec chaque jeu d'arguments de `specs.json` ;
-4. compare la sortie standard **octet par octet** et le code de retour.
+4. compare la sortie standard octet par octet et le code de retour.
 
-### Exercice de type fonction
+### Fonction
 
-1. Compile `session/rendu/<exercice>/<fichier>.c` + `harness/<harnais>.c` ;
-2. compile `refs/<fichier>.c` + le même harnais ;
-3. exécute les deux binaires ;
-4. compare la sortie standard du harnais.
+1. Compile le rendu + `harness/<harnais>.c` ;
+2. compile la référence + le même harnais ;
+3. exécute et compare la sortie du harnais.
 
-Le harnais appelle la fonction sur plusieurs entrées, imprime les résultats
-et des étiquettes de cas. Une différence est affichée sous forme de diff.
+## Ranks 03 à 06 (Python)
+
+1. `python/runner.py` importe le fichier de rendu ;
+2. exécute chaque exemple du sujet (expression, ou suite d'instructions
+   séparées par `;`) ;
+3. compare la valeur retournée à la sortie attendue ;
+4. affiche le détail des cas en échec.
+
+Les solutions de `python_refs/` servent uniquement à l'auto-test et à la
+vérification des exemples ; elles ne sont pas utilisées pour corriger un
+rendu.
 
 ## Ajouter un exercice
 
-1. Ajouter le sujet dans `data/rank02.json` (ou lancer
-   `python3 programme/tools/scrape_rank02.py`).
-2. Ajouter `tests/refs/<nom>.c` (et un header dans `tests/headers/` si besoin).
-3. Pour une fonction, ajouter `tests/harness/<nom>.c`.
-4. Ajouter l'entrée correspondante dans `tests/specs.json`.
-5. Ajouter la traduction française dans `data/translations_fr.json`.
-6. Lancer `python3 programme/tools/selftest.py` : les 58 (ou plus) références
-   doivent être validées.
-7. Régénérer la documentation : `python3 programme/tools/build_docs.py`.
+1. Ajouter le sujet dans `data/rankXX.json` (ou lancer
+   `python3 programme/tools/scrape_ranks.py`).
+2. Pour le Rank 02 :
+   - ajouter `tests/refs/<nom>.c` (et un header si besoin) ;
+   - pour une fonction, ajouter `tests/harness/<nom>.c` ;
+   - ajouter l'entrée dans `tests/specs.json`.
+3. Pour les ranks Python :
+   - ajouter `tests/python_refs/rankXX/<fichier>.py` ;
+   - vérifier que les exemples du sujet passent.
+4. Pour le Rank 02, ajouter la traduction dans
+   `data/translations_fr.json` si nécessaire.
+5. Lancer `python3 programme/tools/selftest.py`.
+6. Régénérer la documentation : `python3 programme/tools/build_docs.py`.
 
 ## Auto-test
 
@@ -49,4 +64,5 @@ et des étiquettes de cas. Une différence est affichée sous forme de diff.
 python3 programme/tools/selftest.py
 ```
 
-Le script utilise un dossier temporaire et ne touche pas à `session/`.
+Le script utilise un dossier temporaire et ne touche pas à `session/`. Il
+vérifie les 96 exercices et un examen complet pour chacun des 5 ranks.

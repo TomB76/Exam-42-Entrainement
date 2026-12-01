@@ -1,10 +1,17 @@
 # ft_strrev
 
+- **Rank** : 02
 - **Niveau** : 2
 - **Difficulté** : medium
+- **Langage** : C
 - **Fichier attendu** : `ft_strrev.c`
-- **Fonctions autorisées** : `aucune`
-- **Prototype** : `char *ft_strrev(char *str);`
+- **Contraintes** : Fonctions autorisées : aucune
+
+## Prototype
+
+```c
+char *ft_strrev(char *str);
+```
 
 ## Sujet (français)
 

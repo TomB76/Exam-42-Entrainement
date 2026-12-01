@@ -1,10 +1,17 @@
 # fizzbuzz
 
+- **Rank** : 02
 - **Niveau** : 1
 - **Difficulté** : easy
+- **Langage** : C
 - **Fichier attendu** : `fizzbuzz.c`
-- **Fonctions autorisées** : `write`
-- **Prototype** : `int main(void);`
+- **Contraintes** : Fonctions autorisées : write
+
+## Prototype
+
+```c
+int main(void);
+```
 
 ## Sujet (français)
 

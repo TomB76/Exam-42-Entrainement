@@ -1,0 +1,558 @@
+[
+  {
+    "id": 1,
+    "level": 1,
+    "difficulty": "easy",
+    "name": "py_bracket_validator",
+    "file": "py_bracket_validator.py",
+    "signature": "def bracket_validator(s: str) -> bool:",
+    "examples": [
+      {
+        "input": "bracket_validator(\"()\")",
+        "output": "True"
+      },
+      {
+        "input": "bracket_validator(\"()[]{}\")",
+        "output": "True"
+      },
+      {
+        "input": "bracket_validator(\"(]\")",
+        "output": "False"
+      },
+      {
+        "input": "bracket_validator(\"([)]\")",
+        "output": "False"
+      },
+      {
+        "input": "bracket_validator(\"{[]}\")",
+        "output": "True"
+      },
+      {
+        "input": "bracket_validator(\"hello(world)\")",
+        "output": "True"
+      },
+      {
+        "input": "bracket_validator(\"((())\")",
+        "output": "False"
+      },
+      {
+        "input": "bracket_validator(\"\")",
+        "output": "True"
+      }
+    ],
+    "description": {
+      "en": "Write a function that checks if the brackets in a string are valid.\n\nA string is valid if every opening bracket has a matching closing bracket\nin the correct order.\n\nAllowed brackets: (), [], {}",
+      "fr": "Écris une fonction qui vérifie si les parenthèses d’une chaîne sont correctement appariées et imbriquées.\nPrends en charge trois types : (), [], {}.\n\nLa fonction doit :\n- Retourner True si toutes les parenthèses sont correctement appariées\n- Retourner True pour les chaînes sans aucune parenthèse\n- Retourner False si elles ne correspondent pas ou sont mal imbriquées\n- Ignorer les caractères qui ne sont pas des parenthèses"
+    }
+  },
+  {
+    "id": 2,
+    "level": 1,
+    "difficulty": "easy",
+    "name": "py_cryptic_sorter",
+    "file": "py_cryptic_sorter.py",
+    "signature": "def cryptic_sorter(strings: list[str]) -> list[str]:\n\nThe function should return the sorted list.\n\nYour function must handle:\n  - Empty strings and empty lists\n  - Mixed case strings (treat as lowercase for sorting)\n  - Special characters (ignore for vowel counting)",
+    "examples": [
+      {
+        "input": "cryptic_sorter([\"apple\",\"cat\",\"banana\",\"dog\",\"elephant\"])",
+        "output": "[\"cat\",\"dog\",\"apple\",\"banana\",\"elephant\"]"
+      },
+      {
+        "input": "cryptic_sorter([\"aaa\",\"bbb\",\"AAA\",\"BBB\"])",
+        "output": "[\"aaa\", \"AAA\", \"bbb\", \"BBB\"]"
+      },
+      {
+        "input": "cryptic_sorter([\"hello\",\"world\",\"hi\",\"test\"])",
+        "output": "[\"hi\",\"test\",\"hello\",\"world\"]"
+      },
+      {
+        "input": "cryptic_sorter([])",
+        "output": "[]"
+      },
+      {
+        "input": "cryptic_sorter([\"\"])",
+        "output": "[\"\"]"
+      }
+    ],
+    "description": {
+      "en": "Write a function that sorts a list of strings according to multiple criteria:\n1. Primary sort: By string length (shortest first)\n2. Secondary sort: ASCII order, except letters are compared case-insensitively\n   (for strings of same length)\n3. Tertiary sort: By number of vowels (ascending, for same length and lexically equal)\n4. Equal strings will appear in the same order as in the input list.\n\n**Forbidden functions: sorted(), list.sort()**",
+      "fr": "Écris une fonction qui trie une liste de chaînes avec une priorité à trois niveaux :\n1. Tri principal : par longueur (croissant)\n2. Tri secondaire : lexicographique (alphabétique, insensible à la casse, croissant)\n3. Tri tertiaire : par nombre de voyelles (croissant, si longueur et ordre lexicographique égaux)\n\nLa fonction doit gérer :\n- Chaînes vides et listes vides\n- Casses mixtes (traiter comme des minuscules pour le tri)\n- Caractères spéciaux (les ignorer pour compter les voyelles)\n\n**Fonctions interdites : sorted(), list.sort()**"
+    }
+  },
+  {
+    "id": 3,
+    "level": 2,
+    "difficulty": "easy",
+    "name": "py_echo_validator",
+    "file": "py_echo_validator.py",
+    "signature": "def echo_validator(text: str) -> bool:",
+    "examples": [
+      {
+        "input": "echo_validator(\"racecar\")",
+        "output": "True"
+      },
+      {
+        "input": "echo_validator(\"A man a plan a canal Panama\")",
+        "output": "True"
+      },
+      {
+        "input": "echo_validator(\"race a car\")",
+        "output": "False"
+      },
+      {
+        "input": "echo_validator(\"Was it a car or a cat I saw\")",
+        "output": "True"
+      },
+      {
+        "input": "echo_validator(\"hello\")",
+        "output": "False"
+      },
+      {
+        "input": "echo_validator(\"Madam Im Adam\")",
+        "output": "True"
+      },
+      {
+        "input": "echo_validator(\"madam\")",
+        "output": "True"
+      },
+      {
+        "input": "echo_validator(\"Able was I ere I saw Elba\")",
+        "output": "True"
+      },
+      {
+        "input": "echo_validator(\"\")",
+        "output": "False"
+      }
+    ],
+    "description": {
+      "en": "Write a function that checks if a string is a palindrome,\nignoring spaces and case, only consider alphabetic characters\nfor the comparison.",
+      "fr": "Écris une fonction qui vérifie si une chaîne est un palindrome, en ignorant espaces et casse, et en ne considérant que les caractères alphabétiques pour la comparaison."
+    }
+  },
+  {
+    "id": 4,
+    "level": 2,
+    "difficulty": "easy",
+    "name": "py_mirror_matrix",
+    "file": "py_mirror_matrix.py",
+    "signature": "def mirror_matrix(matrix: list[list[int]]) -> list[list[int]]:",
+    "examples": [
+      {
+        "input": "mirror_matrix([[1,2,3],[4,5,6]])",
+        "output": "[[3,2,1],[6,5,4]]"
+      },
+      {
+        "input": "mirror_matrix([[1,2],[3,4],[5,6]])",
+        "output": "[[2,1],[4,3],[6,5]]"
+      },
+      {
+        "input": "mirror_matrix([[7]])",
+        "output": "[[7]]"
+      },
+      {
+        "input": "mirror_matrix([[1,2,3,4]])",
+        "output": "[[4,3,2,1]]"
+      },
+      {
+        "input": "mirror_matrix([[-1,-2],[-3,-4]])",
+        "output": "[[-2,-1],[-4,-3]]"
+      }
+    ],
+    "description": {
+      "en": "Given a 2D matrix (list of lists), return a new matrix where each row\nis reversed.",
+      "fr": "Écris une fonction qui miroite une matrice 2D horizontalement en inversant chaque ligne.\n\nLa fonction doit :\n- Prendre une liste 2D (matrice) d’entiers en entrée\n- Retourner une nouvelle liste 2D où chaque ligne est inversée horizontalement\n- Gérer des matrices de toute taille (carrées ou rectangulaires)\n- Conserver l’ordre d’origine des lignes\n- Ne pas modifier la matrice d’origine"
+    }
+  },
+  {
+    "id": 5,
+    "level": 3,
+    "difficulty": "medium",
+    "name": "py_hidenp",
+    "file": "py_hidenp.py",
+    "signature": "def hidenp(small: str, big: str) -> bool:",
+    "examples": [
+      {
+        "input": "hidenp(\"abc\", \"a1b2c3\")",
+        "output": "True"
+      },
+      {
+        "input": "hidenp(\"ace\", \"abcde\")",
+        "output": "True"
+      },
+      {
+        "input": "hidenp(\"aec\", \"abcde\")",
+        "output": "False"
+      },
+      {
+        "input": "hidenp(\"\", \"abc\")",
+        "output": "True"
+      },
+      {
+        "input": "hidenp(\"abc\", \"ab\")",
+        "output": "False"
+      },
+      {
+        "input": "hidenp(\"aaaa\", \"aaa\")",
+        "output": "False"
+      },
+      {
+        "input": "hidenp(\"sing\",\"subsequence testing\")",
+        "output": "True"
+      }
+    ],
+    "description": {
+      "en": "Write a function that checks if the string 'small' is a subsequence\nof 'big'. A subsequence means all characters of 'small' appear in 'big'\nin the same order, but not necessarily consecutively.\nFunction is case-sensitive.",
+      "fr": "Écris une fonction qui vérifie si la chaîne 'small' est une sous-suite (subsequence) de 'big'. Une sous-suite signifie que tous les caractères de 'small' apparaissent dans 'big' dans le même ordre, mais pas nécessairement de manière consécutive. La fonction est sensible à la casse."
+    }
+  },
+  {
+    "id": 6,
+    "level": 3,
+    "difficulty": "medium",
+    "name": "py_inter",
+    "file": "py_inter.py",
+    "signature": "def inter(s1: str, s2: str) -> str:",
+    "examples": [
+      {
+        "input": "inter(\"hello\", \"world\")",
+        "output": "\"lo\""
+      },
+      {
+        "input": "inter(\"banana\", \"band\")",
+        "output": "\"ban\""
+      },
+      {
+        "input": "inter(\"abcabc\", \"bc\")",
+        "output": "\"bc\""
+      },
+      {
+        "input": "inter(\"abc\", \"xyz\")",
+        "output": "\"\""
+      },
+      {
+        "input": "inter(\"\", \"abc\")",
+        "output": "\"\""
+      }
+    ],
+    "description": {
+      "en": "Write a function that returns a string with the characters that appear\nin both strings, without repetitions. Characters are added in the order\nthey appear in the first string.",
+      "fr": "Écris une fonction qui renvoie une chaîne contenant les caractères qui apparaissent dans les deux chaînes, sans répétition. Les caractères sont ajoutés dans l'ordre où ils apparaissent dans la première chaîne."
+    }
+  },
+  {
+    "id": 7,
+    "level": 3,
+    "difficulty": "medium",
+    "name": "py_number_base_converter",
+    "file": "py_number_base_converter.py",
+    "signature": "def number_base_converter(number: str, from_base: int, to_base: int) -> str:",
+    "examples": [
+      {
+        "input": "number_base_converter(\"1010\", 2, 10)",
+        "output": "\"10\""
+      },
+      {
+        "input": "number_base_converter(\"FF\", 16, 10)",
+        "output": "\"255\""
+      },
+      {
+        "input": "number_base_converter(\"255\", 10, 16)",
+        "output": "\"FF\""
+      },
+      {
+        "input": "number_base_converter(\"123\", 10, 2)",
+        "output": "\"1111011\""
+      },
+      {
+        "input": "number_base_converter(\"Z\", 36, 10)",
+        "output": "\"35\""
+      },
+      {
+        "input": "number_base_converter(\"35\", 10, 36)",
+        "output": "\"Z\""
+      },
+      {
+        "input": "number_base_converter(\"123\", 1, 10)",
+        "output": "\"ERROR\""
+      },
+      {
+        "input": "number_base_converter(\"G\", 16, 10)",
+        "output": "\"ERROR\""
+      }
+    ],
+    "description": {
+      "en": "Write a function that converts a number from one base to another.\nSupport bases from 2 to 36 inclusive.\nUse digits 0-9 and letters A-Z for values 10-35.\nReturn \"ERROR\" for invalid inputs.",
+      "fr": "Écris une fonction qui convertit un nombre d'une base vers une autre.\nPrends en charge les bases de 2 à 36 inclus, avec les chiffres 0-9 et les lettres A-Z pour les valeurs 10-35. Renvoie \"ERROR\" pour les entrées invalides (base, chiffres)."
+    }
+  },
+  {
+    "id": 8,
+    "level": 3,
+    "difficulty": "medium",
+    "name": "py_pattern_tracker",
+    "file": "py_pattern_tracker.py",
+    "signature": "def pattern_tracker(text: str) -> int:",
+    "examples": [
+      {
+        "input": "pattern_tracker(\"123\")",
+        "output": "2"
+      },
+      {
+        "input": "pattern_tracker(\"12a34\")",
+        "output": "2"
+      },
+      {
+        "input": "pattern_tracker(\"987654321\")",
+        "output": "0"
+      },
+      {
+        "input": "pattern_tracker(\"01234567\")",
+        "output": "7"
+      },
+      {
+        "input": "pattern_tracker(\"abc\")",
+        "output": "0"
+      },
+      {
+        "input": "pattern_tracker(\"1a2b3c4\")",
+        "output": "0"
+      },
+      {
+        "input": "pattern_tracker(\"112233\")",
+        "output": "2"
+      }
+    ],
+    "description": {
+      "en": "Write a function that counts the number of valid consecutive digit pairs\nin a string. A valid pair consists of two adjacent digits where the second\ndigit is exactly one greater than the first.\nA 9 followed by a 0 is NOT a valid pair.",
+      "fr": "Écris une fonction qui compte le nombre de paires de chiffres consécutifs valides dans une chaîne. Une paire valide est formée de deux chiffres adjacents dont le second vaut exactement un de plus que le premier. Un 9 suivi d’un 0 n’est PAS une paire valide."
+    }
+  },
+  {
+    "id": 9,
+    "level": 4,
+    "difficulty": "medium",
+    "name": "py_anagram",
+    "file": "py_anagram.py",
+    "signature": "def anagram(s1: str, s2: str) -> bool:",
+    "examples": [
+      {
+        "input": "anagram(\"listen\", \"silent\")",
+        "output": "True"
+      },
+      {
+        "input": "anagram(\"Triangle\", \"Integral\")",
+        "output": "True"
+      },
+      {
+        "input": "anagram(\"Dormitory\", \"Dirty Room\")",
+        "output": "True"
+      },
+      {
+        "input": "anagram(\"hello\", \"world\")",
+        "output": "False"
+      },
+      {
+        "input": "anagram(\"\", \"\")",
+        "output": "True"
+      },
+      {
+        "input": "anagram(\"abc\", \"abcc\")",
+        "output": "False"
+      }
+    ],
+    "description": {
+      "en": "Write a function that checks if two strings are anagrams.\nThey must contain exactly the same letters with the same quantity,\nignoring case and spaces.",
+      "fr": "Écris une fonction qui vérifie si deux chaînes sont des anagrammes. Elles doivent contenir exactement les mêmes lettres avec les mêmes quantités, en ignorant la casse et les espaces."
+    }
+  },
+  {
+    "id": 10,
+    "level": 4,
+    "difficulty": "medium",
+    "name": "py_shadow_merge",
+    "file": "py_shadow_merge.py",
+    "signature": "def shadow_merge(list1: list[int], list2: list[int]) -> list[int]:",
+    "examples": [
+      {
+        "input": "shadow_merge([1,3,5], [2,4,6])",
+        "output": "[1,2,3,4,5,6]"
+      },
+      {
+        "input": "shadow_merge([1,2,3], [4,5,6])",
+        "output": "[1,2,3,4,5,6]"
+      },
+      {
+        "input": "shadow_merge([1], [2,3,4])",
+        "output": "[1,2,3,4]"
+      },
+      {
+        "input": "shadow_merge([], [1,2,3])",
+        "output": "[1,2,3]"
+      },
+      {
+        "input": "shadow_merge([1,1,2], [1,3,3])",
+        "output": "[1,1,1,2,3,3]"
+      }
+    ],
+    "description": {
+      "en": "Write a function that merges two sorted lists into one sorted list.",
+      "fr": "Écris une fonction qui fusionne deux listes triées en une seule liste triée."
+    }
+  },
+  {
+    "id": 11,
+    "level": 4,
+    "difficulty": "medium",
+    "name": "py_string_permutation_checker",
+    "file": "py_string_permutation_checker.py",
+    "signature": "def string_permutation_checker(s1: str, s2: str) -> bool:",
+    "examples": [
+      {
+        "input": "string_permutation_checker(\"abc\", \"bca\")",
+        "output": "True"
+      },
+      {
+        "input": "string_permutation_checker(\"abc\", \"def\")",
+        "output": "False"
+      },
+      {
+        "input": "string_permutation_checker(\"listen\", \"silent\")",
+        "output": "True"
+      },
+      {
+        "input": "string_permutation_checker(\"hello\", \"bello\")",
+        "output": "False"
+      },
+      {
+        "input": "string_permutation_checker(\"\", \"\")",
+        "output": "True"
+      },
+      {
+        "input": "string_permutation_checker(\"a\", \"\")",
+        "output": "False"
+      },
+      {
+        "input": "string_permutation_checker(\"Abc\", \"abc\")",
+        "output": "False"
+      },
+      {
+        "input": "string_permutation_checker(\"a gentleman\",\"elegant man\")",
+        "output": "True"
+      }
+    ],
+    "description": {
+      "en": "Write a function that determines if two strings are permutations of each other.\nCase sensitive. Whitespace and punctuation count as regular characters.\nEmpty strings are permutations of each other.",
+      "fr": "Écris une fonction qui détermine si deux chaînes sont des permutations l’une de l’autre.\nDeux chaînes sont des permutations si elles contiennent les mêmes caractères avec les mêmes fréquences.\n\nLa fonction doit :\n- Vérifier que les deux chaînes contiennent exactement les mêmes caractères\n- Compter les fréquences (sensible à la casse)\n- Retourner True si ce sont des permutations, sinon False\n- Gérer les chaînes vides (deux chaînes vides sont des permutations)\n- Traiter espaces et ponctuation comme des caractères normaux"
+    }
+  },
+  {
+    "id": 12,
+    "level": 5,
+    "difficulty": "hard",
+    "name": "py_string_sculptor",
+    "file": "py_string_sculptor.py",
+    "signature": "def string_sculptor(text: str) -> str:",
+    "examples": [
+      {
+        "input": "string_sculptor(\"hello\")",
+        "output": "\"hElLo\""
+      },
+      {
+        "input": "string_sculptor(\"Hello World\")",
+        "output": "\"hElLo WoRlD\""
+      },
+      {
+        "input": "string_sculptor(\"   hello   \")",
+        "output": "\"   hElLo   \""
+      },
+      {
+        "input": "string_sculptor(\"abc123def\")",
+        "output": "\"aBc123DeF\""
+      },
+      {
+        "input": "string_sculptor(\"Python3.9!\")",
+        "output": "\"pYtHoN3.9!\""
+      },
+      {
+        "input": "string_sculptor(\"\")",
+        "output": "\"\""
+      }
+    ],
+    "description": {
+      "en": "Write a function that transforms a string by alternating the case of\nalphabetic characters only.\nNon-alphabetic characters remain unchanged and are NOT counted in the\nalternation index.\nThe first alphabetic character should be lowercase, the second uppercase, etc.",
+      "fr": "Écris une fonction qui transforme une chaîne en alternant la casse des seuls caractères alphabétiques. Les autres caractères restent inchangés et ne comptent pas pour l’alternance. Le premier caractère alphabétique doit être en minuscule, le second en majuscule, le troisième en minuscule, etc."
+    }
+  },
+  {
+    "id": 13,
+    "level": 5,
+    "difficulty": "hard",
+    "name": "py_twist_sequence",
+    "file": "py_twist_sequence.py",
+    "signature": "def twist_sequence(arr: list[int], k: int) -> list[int]:",
+    "examples": [
+      {
+        "input": "twist_sequence([1,2,3,4,5], 2)",
+        "output": "[4,5,1,2,3]"
+      },
+      {
+        "input": "twist_sequence([1,2,3], 1)",
+        "output": "[3,1,2]"
+      },
+      {
+        "input": "twist_sequence([1,2,3,4], 0)",
+        "output": "[1,2,3,4]"
+      },
+      {
+        "input": "twist_sequence([1,2,3], 5)",
+        "output": "[2,3,1]"
+      },
+      {
+        "input": "twist_sequence([], 3)",
+        "output": "[]"
+      }
+    ],
+    "description": {
+      "en": "Write a function that rotates an array to the right by k positions.\nRotating right by k means the last k elements move to the front.",
+      "fr": "Écris une fonction qui effectue une rotation à droite d'un tableau de k positions. Une rotation à droite de k signifie que les k derniers éléments sont déplacés vers l'avant."
+    }
+  },
+  {
+    "id": 14,
+    "level": 6,
+    "difficulty": "hard",
+    "name": "py_whisper_cipher",
+    "file": "py_whisper_cipher.py",
+    "signature": "def whisper_cipher(text: str, shift: int) -> str:",
+    "examples": [
+      {
+        "input": "whisper_cipher(\"hello\", 3)",
+        "output": "\"khoor\""
+      },
+      {
+        "input": "whisper_cipher(\"Hello World!\", 1)",
+        "output": "\"Ifmmp Xpsme!\""
+      },
+      {
+        "input": "whisper_cipher(\"xyz\", 3)",
+        "output": "\"abc\""
+      },
+      {
+        "input": "whisper_cipher(\"ABC123def\", 5)",
+        "output": "\"FGH123ijk\""
+      },
+      {
+        "input": "whisper_cipher(\"\", 10)",
+        "output": "\"\""
+      },
+      {
+        "input": "whisper_cipher(\"abc\", -3)",
+        "output": "\"xyz\""
+      }
+    ],
+    "description": {
+      "en": "Write a function that creates a Caesar cipher by shifting letters in a\nstring by a given amount.\nNon-alphabetic characters should remain unchanged.\nThe shift can be negative (shift left).",
+      "fr": "Écris une fonction qui réalise un chiffrement simple en décalant les lettres d’une chaîne d’un montant donné. Les caractères non alphabétiques restent inchangés."
+    }
+  }
+]

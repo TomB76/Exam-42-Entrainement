@@ -1,10 +1,17 @@
 # is_power_of_2
 
+- **Rank** : 02
 - **Niveau** : 2
 - **Difficulté** : medium
+- **Langage** : C
 - **Fichier attendu** : `is_power_of_2.c`
-- **Fonctions autorisées** : `None`
-- **Prototype** : `int is_power_of_2(unsigned int n);`
+- **Contraintes** : Fonctions autorisées : None
+
+## Prototype
+
+```c
+int is_power_of_2(unsigned int n);
+```
 
 ## Sujet (français)
 

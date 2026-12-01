@@ -1,10 +1,17 @@
 # max
 
+- **Rank** : 02
 - **Niveau** : 2
 - **Difficulté** : medium
+- **Langage** : C
 - **Fichier attendu** : `max.c`
-- **Fonctions autorisées** : `aucune`
-- **Prototype** : `int max(int* tab, unsigned int len);`
+- **Contraintes** : Fonctions autorisées : aucune
+
+## Prototype
+
+```c
+int max(int* tab, unsigned int len);
+```
 
 ## Sujet (français)
 

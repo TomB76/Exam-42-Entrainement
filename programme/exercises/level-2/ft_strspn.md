@@ -1,10 +1,17 @@
 # ft_strspn
 
+- **Rank** : 02
 - **Niveau** : 2
 - **Difficulté** : medium
+- **Langage** : C
 - **Fichier attendu** : `ft_strspn.c`
-- **Fonctions autorisées** : `None`
-- **Prototype** : `size_t ft_strspn(const char *s, const char *accept);`
+- **Contraintes** : Fonctions autorisées : None
+
+## Prototype
+
+```c
+size_t ft_strspn(const char *s, const char *accept);
+```
 
 ## Sujet (français)
 

@@ -1,10 +1,17 @@
 # ft_strcmp
 
+- **Rank** : 02
 - **Niveau** : 2
 - **Difficulté** : medium
+- **Langage** : C
 - **Fichier attendu** : `ft_strcmp.c`
-- **Fonctions autorisées** : `aucune`
-- **Prototype** : `int ft_strcmp(char *s1, char *s2);`
+- **Contraintes** : Fonctions autorisées : aucune
+
+## Prototype
+
+```c
+int ft_strcmp(char *s1, char *s2);
+```
 
 ## Sujet (français)
 

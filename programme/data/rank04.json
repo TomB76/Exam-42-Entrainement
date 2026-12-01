@@ -1,0 +1,275 @@
+[
+  {
+    "id": 1,
+    "level": 1,
+    "difficulty": "easy",
+    "name": "py_array_rotation_detector",
+    "file": "py_array_rotation_detector.py",
+    "signature": "def array_rotation_detector(arr1: list, arr2: list) -> bool:",
+    "examples": [
+      {
+        "input": "array_rotation_detector([1, 2, 3, 4, 5], [4, 5, 1, 2, 3])",
+        "output": "True"
+      },
+      {
+        "input": "array_rotation_detector([1, 2, 3, 4, 5], [5, 1, 2, 3, 4])",
+        "output": "True"
+      },
+      {
+        "input": "array_rotation_detector([1, 2, 3], [3, 2, 1])",
+        "output": "False"
+      },
+      {
+        "input": "array_rotation_detector([1, 2], [1, 2, 3])",
+        "output": "False"
+      },
+      {
+        "input": "array_rotation_detector([], [])",
+        "output": "True"
+      }
+    ],
+    "description": {
+      "en": "Write a Python function that takes two lists (arrays) as parameters and determines if the second list is a rotation of the first list (left or right).\n\nA rotation means that the elements are shifted circularly. For example, shifting [1, 2, 3] to the right by one position results in [3, 1, 2].\n\nThe function must return True if arr2 is a rotation of arr1, and False otherwise.\nIf the arrays have different lengths, they cannot be rotations of each other.\nTwo empty arrays are considered rotations of each other.",
+      "fr": "Écris une fonction Python qui prend deux listes (tableaux) en paramètres et détermine si la deuxième liste est une rotation de la première (à gauche ou à droite).\n\nUne rotation signifie que les éléments sont décalés de manière circulaire. Par exemple, décaler [1, 2, 3] vers la droite d'une position donne [3, 1, 2].\n\nLa fonction doit renvoyer True si arr2 est une rotation de arr1, et False sinon.\nSi les tableaux ont des longueurs différentes, ils ne peuvent pas être des rotations l'un de l'autre.\nDeux tableaux vides sont considérés comme des rotations l'un de l'autre."
+    },
+    "forbidden": [
+      "collections.deque.rotate()"
+    ]
+  },
+  {
+    "id": 2,
+    "level": 1,
+    "difficulty": "medium",
+    "name": "py_constellation_mapper",
+    "file": "py_constellation_mapper.py",
+    "signature": "def constellation_mapper(stars: list[tuple[int, int]], dim: int) -> list[str]:",
+    "examples": [
+      {
+        "input": "constellation_mapper([(0, 0), (1, 1), (2, 2)], 3)",
+        "output": "['*..', '.*.', '..*']"
+      },
+      {
+        "input": "constellation_mapper([(1, 1), (0, 1), (2, 1), (1, 0), (1, 2)], 3)",
+        "output": "['.*.', '***', '.*.']"
+      },
+      {
+        "input": "constellation_mapper([], 2)",
+        "output": "['..', '..']"
+      },
+      {
+        "input": "constellation_mapper([(0, 0), (0, 0), (1, 1)], 2)",
+        "output": "['*.', '.*']"
+      },
+      {
+        "input": "constellation_mapper([(0, 0), (5, 5)], 3)",
+        "output": "['*..', '...', '...']"
+      },
+      {
+        "input": "constellation_mapper([(1, 0), (1, 1), (1, 2)], 3)",
+        "output": "['...', '***', '...']"
+      }
+    ],
+    "description": {
+      "en": "Write a function that maps a constellation of stars onto a grid and returns the visual representation as a list of strings.\n\nThe function should:\n- Take a list of star coordinates as tuples (row, col) and grid size as integer\n- Return a list of strings representing the grid\n- Stars are represented by '*' and empty spaces by '.'\n- Grid coordinates start from (0, 0) at top-left\n- Ignore coordinates outside the grid boundaries\n- Handle duplicate coordinates (star appears only once)",
+      "fr": "Écris une fonction qui projette une constellation d'étoiles sur une grille et renvoie sa représentation visuelle sous forme de liste de chaînes.\n\nLa fonction doit :\n- Prendre une liste de coordonnées d'étoiles sous forme de tuples (ligne, colonne) et la taille de la grille sous forme d'entier\n- Renvoyer une liste de chaînes représentant la grille\n- Les étoiles sont représentées par '*' et les espaces vides par '.'\n- Les coordonnées de la grille commencent à (0, 0) en haut à gauche\n- Ignorer les coordonnées en dehors des limites de la grille\n- Gérer les doublons de coordonnées (l'étoile n'apparaît qu'une seule fois)"
+    }
+  },
+  {
+    "id": 3,
+    "level": 2,
+    "difficulty": "easy",
+    "name": "py_list_intersection_finder",
+    "file": "py_list_intersection_finder.py",
+    "signature": "def list_intersection_finder(lists: list[list[int]]) -> list[int]:",
+    "examples": [
+      {
+        "input": "list_intersection_finder([[1, 2, 3], [2, 3, 4], [2, 3, 5]])",
+        "output": "[2, 3]"
+      },
+      {
+        "input": "list_intersection_finder([[1, 2, 3, 4], [2, 4, 6, 8], [4, 8, 12]])",
+        "output": "[4]"
+      },
+      {
+        "input": "list_intersection_finder([[1, 1, 2, 3], [1, 2, 2, 3], [1, 2, 3, 3]])",
+        "output": "[1, 2, 3]"
+      },
+      {
+        "input": "list_intersection_finder([[1, 2, 3], [4, 5, 6]])",
+        "output": "[]"
+      },
+      {
+        "input": "list_intersection_finder([])",
+        "output": "[]"
+      },
+      {
+        "input": "list_intersection_finder([[1, 2, 3], []])",
+        "output": "[]"
+      },
+      {
+        "input": "list_intersection_finder([[5]])",
+        "output": "[5]"
+      }
+    ],
+    "description": {
+      "en": "Write a function that finds the intersection of multiple sorted lists.\nReturn a new list containing elements that appear in ALL input lists, in sorted order.\n\nThe function should:\n- Return elements that appear in ALL lists\n- Result should be sorted in ascending order\n- Remove duplicates from the result\n- Handle empty input or empty lists gracefully\n- If any list is empty, the intersection is empty",
+      "fr": "Écris une fonction qui trouve l'intersection de plusieurs listes triées. Renvoyez une nouvelle liste contenant les éléments qui apparaissent dans TOUTES les listes d'entrée, dans l'ordre trié.\n\nLa fonction doit :\n- Renvoyer les éléments qui apparaissent dans TOUTES les listes\n- Le résultat doit être trié par ordre croissant\n- Supprimer les doublons du résultat\n- Gérer proprement les entrées vides ou les listes vides\n- Si une liste est vide, l'intersection est vide"
+    }
+  },
+  {
+    "id": 4,
+    "level": 2,
+    "difficulty": "medium",
+    "name": "py_merge_sorted_lists",
+    "file": "py_merge_sorted_lists.py",
+    "signature": "def merge_sorted_lists(lists: list[list[int]]) -> list[int]:",
+    "examples": [
+      {
+        "input": "merge_sorted_lists([[1, 3, 5], [2, 4, 6]])",
+        "output": "[1, 2, 3, 4, 5, 6]"
+      },
+      {
+        "input": "merge_sorted_lists([[1, 5, 9], [2, 3, 8], [4, 6, 7]])",
+        "output": "[1, 2, 3, 4, 5, 6, 7, 8, 9]"
+      },
+      {
+        "input": "merge_sorted_lists([[5], [1, 3], [2, 4]])",
+        "output": "[1, 2, 3, 4, 5]"
+      },
+      {
+        "input": "merge_sorted_lists([[1, 1, 2], [2, 3, 3]])",
+        "output": "[1, 1, 2, 2, 3, 3]"
+      },
+      {
+        "input": "merge_sorted_lists([[], [1, 2, 3]])",
+        "output": "[1, 2, 3]"
+      },
+      {
+        "input": "merge_sorted_lists([[]])",
+        "output": "[]"
+      },
+      {
+        "input": "merge_sorted_lists([[-5, -1, 0], [-3, 2, 4]])",
+        "output": "[-5, -3, -1, 0, 2, 4]"
+      },
+      {
+        "input": "merge_sorted_lists([[10], [10], [10]])",
+        "output": "[10, 10, 10]"
+      }
+    ],
+    "description": {
+      "en": "Write a function that merges multiple sorted lists into one sorted list while maintaining the sort order efficiently.\n\nThe function should:\n- Take a list of sorted integer lists as input\n- Return a single merged list in ascending order\n- Preserve all duplicate elements in the final result\n- Handle empty lists and empty input gracefully\n- Maintain optimal efficiency for large inputs\n\nRules:\n- All input lists are guaranteed to be sorted in ascending order\n- Empty lists should be ignored during merging\n- Return empty list if no valid input is provided\n- Preserve duplicates across different lists\n- Handle negative numbers correctly\n\nEdge cases to handle:\n- Empty input list: return empty list\n- Lists containing only empty lists: return empty list\n- Single list input: return copy of that list\n- All duplicate elements: preserve all instances\n- Negative numbers: handle correctly in sort order",
+      "fr": "Écris une fonction qui fusionne plusieurs listes triées en une seule liste triée de manière efficace.\n\nLa fonction doit :\n- Prendre en entrée une liste de listes d'entiers triées\n- Renvoyer une seule liste fusionnée par ordre croissant\n- Conserver tous les doublons dans le résultat final\n- Gérer correctement les listes vides et les entrées vides\n- Maintenir une efficacité optimale pour les grands volumes de données"
+    },
+    "forbidden": [
+      "sorted()",
+      ".sort()",
+      "heapq.merge()"
+    ]
+  },
+  {
+    "id": 5,
+    "level": 3,
+    "difficulty": "hard",
+    "name": "py_palindrome_partitioner",
+    "file": "py_palindrome_partitioner.py",
+    "signature": "def palindrome_partitioner(s: str) -> int:",
+    "examples": [
+      {
+        "input": "palindrome_partitioner(\"aab\")",
+        "output": "1"
+      },
+      {
+        "input": "palindrome_partitioner(\"aba\")",
+        "output": "0"
+      },
+      {
+        "input": "palindrome_partitioner(\"abc\")",
+        "output": "2"
+      }
+    ],
+    "description": {
+      "en": "Given a string `s`, find the minimum number of cuts needed to partition it such that every resulting substring is a palindrome.\n\nA cut divides the string between two characters. With `c` cuts, the string is split into `c + 1` substrings. We want the minimum number of cuts `c` such that all parts are palindromes.\n\nReturn this minimum number of cuts (an integer).\n\nConstraints:\n- An empty string or a string of length 1 is already a palindrome -> 0 cuts.\n- If the entire string is already a palindrome -> 0 cuts.\n- In the worst case (all characters are distinct), the result is len(s) - 1 cuts.",
+      "fr": "Étant donné une chaîne s, trouve le nombre minimum de découpes nécessaires pour la partitionner de manière à ce que chaque sous-chaîne résultante soit un palindrome.\n\n- Renvoie le nombre minimum de découpes (un entier)\n- Une chaîne de longueur 1 nécessite 0 découpe\n- Une chaîne vide nécessite 0 découpe"
+    }
+  },
+  {
+    "id": 6,
+    "level": 3,
+    "difficulty": "hard",
+    "name": "py_package_dependency_resolver",
+    "file": "py_package_dependency_resolver.py",
+    "signature": "def package_dependency_resolver(packages: dict[str, list[str]]) -> list[str]:",
+    "examples": [
+      {
+        "input": "package_dependency_resolver({\"app\": [\"database\"], \"database\": [\"driver\"], \"driver\": []})",
+        "output": "[\"driver\", \"database\", \"app\"]"
+      },
+      {
+        "input": "package_dependency_resolver({\"A\": [], \"B\": [\"A\"], \"C\": [\"A\", \"B\"]})",
+        "output": "[\"A\", \"B\", \"C\"]"
+      },
+      {
+        "input": "package_dependency_resolver({})",
+        "output": "[]"
+      },
+      {
+        "input": "package_dependency_resolver({\"X\": [\"Y\"], \"Y\": [\"X\"]})",
+        "output": "[]"
+      },
+      {
+        "input": "package_dependency_resolver({\"web\": [], \"api\": [], \"frontend\": [\"web\"], \"backend\": [\"api\"]})",
+        "output": "[\"api\", \"web\", \"backend\", \"frontend\"]"
+      }
+    ],
+    "description": {
+      "en": "Write a function that determines a valid package installation order by resolving dependencies. Use topological sorting to ensure dependencies are installed before the packages that require them.\n\nThe function should:\n- Take a dictionary where keys are package names and values are lists of dependencies\n- Return packages in installation order (dependencies first)\n- Return empty list if no valid order exists (circular dependencies)\n- Handle empty input and isolated dependency chains\n- Ignore references to packages not in the input dictionary\n\nAlgorithm requirements:\n- Use topological sorting (e.g., Kahn's algorithm)\n- Process packages with no remaining dependencies first\n- Ensure deterministic output when multiple valid orders exist\n\nEdge cases to handle:\n- Empty input: return empty list\n- Packages with no dependencies: include in output first\n- Multiple independent chains: process all chains\n- Circular dependencies: return empty list\n- Non-existent dependencies: ignore missing packages\n- Self-dependencies: return empty list\n\nNotes:\n- For deterministic output, process packages alphabetically when choices exist\n- A package cannot be installed until all its dependencies are installed\n- If any circular dependency exists, no valid installation order is possible",
+      "fr": "Écris une fonction qui détermine un ordre d'installation valide des paquets en résolvant les dépendances. Utilise le tri topologique pour t'assurer que les dépendances sont installées avant les paquets qui les requièrent.\n\nLa fonction doit :\n- Prendre un dictionnaire dont les clés sont les noms de paquets et les valeurs des listes de dépendances\n- Renvoyer les paquets dans l'ordre d'installation (les dépendances en premier)\n- Renvoyer une liste vide si aucun ordre valide n'existe (dépendances circulaires)\n- Gérer les entrées vides et les chaînes de dépendances isolées\n- Ignorer les références à des paquets absents du dictionnaire d'entrée"
+    },
+    "forbidden": [
+      "graphlib.TopologicalSorter"
+    ]
+  },
+  {
+    "id": 7,
+    "level": 4,
+    "difficulty": "hard",
+    "name": "py_sliding_window_maximum",
+    "file": "py_sliding_window_maximum.py",
+    "signature": "def sliding_window_maximum(nums: list[int], k: int) -> list[int]:",
+    "examples": [
+      {
+        "input": "sliding_window_maximum([1, 3, -1, -3, 5, 3, 6, 7], 3)",
+        "output": "[3, 3, 5, 5, 6, 7]"
+      },
+      {
+        "input": "sliding_window_maximum([1, 2, 3, 4, 5], 2)",
+        "output": "[2, 3, 4, 5]"
+      },
+      {
+        "input": "sliding_window_maximum([5, 4, 3, 2, 1], 1)",
+        "output": "[5, 4, 3, 2, 1]"
+      },
+      {
+        "input": "sliding_window_maximum([1, 2, 3], 3)",
+        "output": "[3]"
+      },
+      {
+        "input": "sliding_window_maximum([1, 2, 3], 4)",
+        "output": "[]"
+      },
+      {
+        "input": "sliding_window_maximum([], 2)",
+        "output": "[]"
+      },
+      {
+        "input": "sliding_window_maximum([1, 2, 3], 0)",
+        "output": "[]"
+      }
+    ],
+    "description": {
+      "en": "Write a function that finds the maximum element in each sliding window of size k in an array. Return a list of maximums for each window position.\n\nThe function should:\n- Slide a window of size k through the array\n- Find the maximum element in each window position\n- Return a list of maximum values\n- Handle edge cases (empty array, k <= 0, k > array length)\n- Return empty list for invalid inputs",
+      "fr": "Écris une fonction qui trouve l'élément maximal dans chaque fenêtre glissante de taille k dans un tableau. Renvoyez une liste des maximums pour chaque position de la fenêtre.\n\nLa fonction doit :\n- Faire glisser une fenêtre de taille k à travers le tableau\n- Trouver l'élément maximal dans chaque position de la fenêtre\n- Renvoyer une liste des valeurs maximales\n- Gérer les cas limites (tableau vide, k <= 0, k > longueur du tableau)\n- Renvoyer une liste vide pour les entrées invalides"
+    }
+  }
+]

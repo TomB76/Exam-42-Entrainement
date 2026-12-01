@@ -1,10 +1,17 @@
 # ft_itoa
 
+- **Rank** : 02
 - **Niveau** : 4
 - **Difficulté** : hard
+- **Langage** : C
 - **Fichier attendu** : `ft_itoa.c`
-- **Fonctions autorisées** : `malloc`
-- **Prototype** : `char *ft_itoa(int nbr);`
+- **Contraintes** : Fonctions autorisées : malloc
+
+## Prototype
+
+```c
+char *ft_itoa(int nbr);
+```
 
 ## Sujet (français)
 

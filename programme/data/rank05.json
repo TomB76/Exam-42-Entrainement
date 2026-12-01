@@ -1,0 +1,218 @@
+[
+  {
+    "id": 1,
+    "level": 1,
+    "difficulty": "easy",
+    "name": "py_compress_decompress",
+    "file": "py_compress_decompress.py",
+    "signature": "def compress(s: str) -> str:",
+    "examples": [
+      {
+        "input": "compress(\"aabcccccaaa\")",
+        "output": "\"a2bc5a3\""
+      },
+      {
+        "input": "decompress(\"a2bc5a3\")",
+        "output": "\"aabcccccaaa\""
+      },
+      {
+        "input": "compress(\"\")",
+        "output": "\"\""
+      }
+    ],
+    "description": {
+      "en": "Write two functions: `compress` and `decompress`.\n\n`compress(s: str) -> str`:\n- Takes a string and compresses consecutive repeated characters by appending the count after the character.\n- If a character appears only once consecutively, omit the number '1'.\n- If the input string is empty, return an empty string.\n\n`decompress(s: str) -> str`:\n- Takes a compressed string and expands it back to its uncompressed form.\n- Handles multi-digit counts (e.g., \"a12\" -> 12 'a's).\n- If no count follows a character, it counts as 1.",
+      "fr": "Écris deux fonctions : `compress` et `decompress`.\n\n`compress(s: str) -> str` :\n- Compresse les caractères consécutifs répétés en ajoutant leur nombre après le caractère.\n- Omets le nombre '1' pour un caractère unique.\n- Renvoie une chaîne vide si l'entrée est vide.\n\n`decompress(s: str) -> str` :\n- Décompresse une chaîne compressée vers sa forme initiale.\n- Gère les nombres à plusieurs chiffres (ex. \"a12\" -> 12 'a')."
+    }
+  },
+  {
+    "id": 2,
+    "level": 1,
+    "difficulty": "easy",
+    "name": "py_nebular_compressor",
+    "file": "py_nebular_compressor.py",
+    "signature": "def py_nebular_compressor(action: str, data: str) -> str:",
+    "examples": [
+      {
+        "input": "py_nebular_compressor(\"compress\", \"abc\")",
+        "output": "\"abc\""
+      },
+      {
+        "input": "py_nebular_compressor(\"compress\", \"aabcccccaaa\")",
+        "output": "\"a2bc5a3\""
+      },
+      {
+        "input": "py_nebular_compressor(\"compress\", \"aaaaaaaaaaaaa\")",
+        "output": "\"a9a4\""
+      },
+      {
+        "input": "py_nebular_compressor(\"decompress\", \"a2bc5a3\")",
+        "output": "\"aabcccccaaa\""
+      },
+      {
+        "input": "py_nebular_compressor(\"decompress\", \"a9a4\")",
+        "output": "\"aaaaaaaaaaaaa\""
+      },
+      {
+        "input": "py_nebular_compressor(\"compress\", \"\")",
+        "output": "\"\""
+      },
+      {
+        "input": "py_nebular_compressor(\"decompress\", \"\")",
+        "output": "\"\""
+      },
+      {
+        "input": "py_nebular_compressor(\"invalid\", \"abc\")",
+        "output": "\"Error\""
+      }
+    ],
+    "description": {
+      "en": "Write a function that compresses or decompresses a string using run-length encoding.\n\nThe `action` argument must be `\"compress\"` or `\"decompress\"`, and `data` is the string to process:\n- Return `\"Error\"` if `action` is neither `\"compress\"` nor `\"decompress\"`.\n- Return `\"\"` if `data` is an empty string.\n- When compressing, consecutive repeated characters are replaced by the character followed by the count (omit the count if the character appears only once consecutively).\n- Compression stacks a maximum of 9 characters per chunk (e.g., 13 `'a'`s `\"aaaaaaaaaaaaa\"` becomes `\"a9a4\"`).\n- When decompressing, expand compressed chunks back to the original string.",
+      "fr": "Écrivez une fonction qui compresse ou décompresse une chaîne de caractères par codage par plages (RLE).\n\nL'argument `action` doit être `\"compress\"` ou `\"decompress\"`, et `data` est la chaîne à traiter :\n- Retourne `\"Error\"` si `action` n'est ni `\"compress\"` ni `\"decompress\"`.\n- Retourne `\"\"` si `data` est une chaîne vide.\n- Lors de la compression, les caractères identiques consécutifs sont remplacés par le caractère suivi du nombre d'occurrences (sans le chiffre `1` s'il n'apparaît qu'une fois).\n- La compression regroupe au maximum 9 caractères par bloc (ex. : `\"aaaaaaaaaaaaa\"` devient `\"a9a4\"`).\n- Lors de la décompression, réétendez les blocs compressés vers la chaîne d'origine."
+    },
+    "unverified": true
+  },
+  {
+    "id": 3,
+    "level": 1,
+    "difficulty": "medium",
+    "name": "py_spiral_matrix",
+    "file": "py_spiral_matrix.py",
+    "signature": "def generate_spiral(n: int) -> list[list[int]]:",
+    "examples": [
+      {
+        "input": "generate_spiral(3)",
+        "output": "[[1, 2, 3], [8, 9, 4], [7, 6, 5]]"
+      },
+      {
+        "input": "generate_spiral(1)",
+        "output": "[[1]]"
+      }
+    ],
+    "description": {
+      "en": "Write a function that generates an `n x n` 2D matrix filled with numbers from 1 to `n^2` in clockwise spiral order.\n\nThe spiral starts at the top-left cell (0, 0) moving right, then down, then left, then up, continuing inwards.",
+      "fr": "Écris une fonction qui génère une matrice 2D `n x n` remplie de nombres de 1 à `n^2` dans l'ordre d'une spirale dans le sens des aiguilles d'une montre.\n\nLa spirale commence dans la case en haut à gauche (0, 0) vers la droite, puis vers le bas, la gauche et le haut."
+    }
+  },
+  {
+    "id": 4,
+    "level": 2,
+    "difficulty": "medium",
+    "name": "py_graph_cycle_detector",
+    "file": "py_graph_cycle_detector.py",
+    "signature": "def py_graph_cycle_detector(graph: dict[int, list[int]]) -> bool:",
+    "examples": [
+      {
+        "input": "py_graph_cycle_detector({0: [1], 1: [2], 2: [0]})",
+        "output": "True"
+      },
+      {
+        "input": "py_graph_cycle_detector({0: [1], 1: [2], 2: []})",
+        "output": "False"
+      },
+      {
+        "input": "py_graph_cycle_detector({})",
+        "output": "False"
+      }
+    ],
+    "description": {
+      "en": "Write a function that determines whether a directed graph contains at least one cycle.\n\nThe function takes a dictionary representing an adjacency list where keys are integer node IDs and values are lists of integer neighbor node IDs.\n\nThe function should:\n- Return True if the directed graph contains a cycle.\n- Return False if the graph is acyclic or if the input graph dictionary is empty.\n- Correctly handle graphs with multiple disconnected components.",
+      "fr": "Écris une fonction qui détermine si un graphe orienté contient au moins un cycle.\n\nLa fonction prend un dictionnaire représentant une liste d'adjacence.\n- Renvoie True si le graphe contient un cycle.\n- Renvoie False si le graphe est acyclique ou vide."
+    },
+    "forbidden": [
+      "graphlib.TopologicalSorter"
+    ]
+  },
+  {
+    "id": 5,
+    "level": 1,
+    "difficulty": "medium",
+    "name": "py_room_scheduler",
+    "file": "py_room_scheduler.py",
+    "signature": "def py_room_scheduler(meetings: list[list[int]]) -> dict[str, Any]:",
+    "examples": [
+      {
+        "input": "py_room_scheduler([[0, 30], [5, 10], [15, 20]])",
+        "output": "{\"total_rooms\": 2, \"schedule\": [[[0, 30]], [[5, 10], [15, 20]]]}"
+      },
+      {
+        "input": "py_room_scheduler([])",
+        "output": "{\"total_rooms\": 0, \"schedule\": []}"
+      }
+    ],
+    "description": {
+      "en": "Write a function that determines the minimum number of meeting rooms required to schedule a list of meeting time intervals without overlap, and assigns meetings to rooms.\n\nEach meeting is represented as a list of two integers `[start_time, end_time]`.\n\nThe function should:\n- Sort meetings by start time and assign them to available rooms sequentially.\n- Return a dictionary containing:\n  - `\"total_rooms\"`: the integer count of rooms required.\n  - `\"schedule\"`: a list of lists containing the scheduled intervals for each room.\n- If the input list is empty, return `{\"total_rooms\": 0, \"schedule\": []}`.",
+      "fr": "Écris une fonction qui détermine le nombre minimal de salles de réunion nécessaires et attribue les créneaux sans chevauchement.\n\nChaque réunion est une liste `[start_time, end_time]`.\n\nLa fonction doit :\n- Renvoyer un dictionnaire avec `\"total_rooms\"` (nombre de salles) et `\"schedule\"` (créneaux attribués par salle).\n- Renvoyer `{\"total_rooms\": 0, \"schedule\": []}` si la liste est vide."
+    }
+  },
+  {
+    "id": 6,
+    "level": 2,
+    "difficulty": "medium",
+    "name": "py_island_matrix_counter",
+    "file": "py_island_matrix_counter.py",
+    "signature": "def island_matrix_counter(matrix: list[list[str]]) -> int:",
+    "examples": [
+      {
+        "input": "island_matrix_counter([[\"1\", \"1\", \"1\", \"1\", \"0\"], [\"1\", \"1\", \"1\", \"0\", \"0\"], [\"1\", \"1\", \"1\", \"1\", \"0\"], [\"0\", \"0\", \"0\", \"0\", \"0\"]])",
+        "output": "1"
+      },
+      {
+        "input": "island_matrix_counter([[\"1\", \"1\", \"0\", \"0\", \"0\"], [\"1\", \"1\", \"0\", \"0\", \"0\"], [\"0\", \"0\", \"1\", \"0\", \"0\"], [\"0\", \"0\", \"0\", \"1\", \"1\"]])",
+        "output": "3"
+      },
+      {
+        "input": "island_matrix_counter([])",
+        "output": "0"
+      }
+    ],
+    "description": {
+      "en": "Write a function island_matrix_counter(matrix) that receives a 2D matrix containing \"1\" and \"0\" string values and returns the total number of islands.\n\nAn island is a group of connected \"1\" cells. Cells are considered connected only when they are directly adjacent horizontally (left, right) or vertically (up, down). Diagonal cells do not count as connected.\n\nRequirements:\n- \"1\" represents land.\n- \"0\" represents water.\n- Count each separate island exactly once.\n- An empty matrix (or matrix with no rows) should return 0.\n- DFS/BFS traversal or matrix mutation can be used to explore each complete island.",
+      "fr": "Écris une fonction `island_matrix_counter(matrix)` qui renvoie le nombre total d'îles dans une matrice 2D contenant des valeurs \"1\" et \"0\".\n\n- Une île est un groupe de cases \"1\" connectées horizontalement ou verticalement (les diagonales ne comptent pas).\n- Renvoie 0 si la matrice est vide."
+    }
+  },
+  {
+    "id": 7,
+    "level": 3,
+    "difficulty": "hard",
+    "name": "py_prism_detector",
+    "file": "py_prism_detector.py",
+    "signature": "def prism_detector(grid: list[str], pattern: str):",
+    "examples": [
+      {
+        "input": "prism_detector([\"CAT\", \"A..\", \"T..\"], \"CAT\")",
+        "output": "[(0, 0, \"H\"), (0, 0, \"V\")]"
+      },
+      {
+        "input": "prism_detector([], \"CAT\")",
+        "output": "[]"
+      }
+    ],
+    "description": {
+      "en": "Write a function that searches for all occurrences of a target word pattern within a 2D grid of characters in all 8 cardinal and diagonal directions.\n\nThe directions and their codes are:\n- (1, 0) -> \"H\" (Horizontal right)\n- (-1, 0) -> \"H-\" (Horizontal left)\n- (0, 1) -> \"V\" (Vertical down)\n- (0, -1) -> \"V-\" (Vertical up)\n- (1, 1) -> \"D1\" (Diagonal down-right)\n- (-1, -1) -> \"D1-\" (Diagonal up-left)\n- (-1, 1) -> \"D2\" (Diagonal up-right)\n- (1, -1) -> \"D2-\" (Diagonal down-left)\n\nThe function should:\n- Take a grid of strings `grid` and a target string `pattern`.\n- Return a list of tuples `(x, y, direction_code)` for each match, where `x` is the column index and `y` is the row index of the first character.\n- Return an empty list `[]` if either `grid` or `pattern` is empty.",
+      "fr": "Écris une fonction qui cherche toutes les occurrences d'un mot cible dans une grille 2D dans les 8 directions.\n\n- Renvoie une liste de tuples `(x, y, code_direction)`.\n- Renvoie `[]` si la grille ou le mot est vide."
+    }
+  },
+  {
+    "id": 8,
+    "level": 3,
+    "difficulty": "hard",
+    "name": "py_word_ladder",
+    "file": "py_word_ladder.py",
+    "signature": "def word_ladder(start: str, end: str, sentence: list[str]) -> int:",
+    "examples": [
+      {
+        "input": "word_ladder(\"hit\", \"cog\", [\"hot\", \"dot\", \"dog\", \"lot\", \"log\", \"cog\"])",
+        "output": "5"
+      },
+      {
+        "input": "word_ladder(\"hit\", \"cog\", [\"hot\", \"dot\", \"dog\", \"lot\", \"log\"])",
+        "output": "0"
+      }
+    ],
+    "description": {
+      "en": "Write a function that computes the length of the shortest transformation sequence from a `start` word to an `end` word using a dictionary list of allowed words `sentence`.\n\nEach transformation step must change exactly one single character. All intermediate words must exist in `sentence`.\n\nThe function should:\n- Return the total number of words in the shortest ladder (including `start` and `end`).\n- Return 0 if no transformation sequence is possible.",
+      "fr": "Écris une fonction qui calcule la longueur de la séquence de transformation la plus courte d'un mot de départ à un mot de fin.\n\n- Renvoie le nombre de mots dans l'échelle la plus courte.\n- Renvoie 0 si aucune transformation n'est possible."
+    }
+  }
+]

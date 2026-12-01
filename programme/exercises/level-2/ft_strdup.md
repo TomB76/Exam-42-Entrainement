@@ -1,10 +1,17 @@
 # ft_strdup
 
+- **Rank** : 02
 - **Niveau** : 2
 - **Difficulté** : medium
+- **Langage** : C
 - **Fichier attendu** : `ft_strdup.c`
-- **Fonctions autorisées** : `malloc`
-- **Prototype** : `char *ft_strdup(char *src);`
+- **Contraintes** : Fonctions autorisées : malloc
+
+## Prototype
+
+```c
+char *ft_strdup(char *src);
+```
 
 ## Sujet (français)
 
